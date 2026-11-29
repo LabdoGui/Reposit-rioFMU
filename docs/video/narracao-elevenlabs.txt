@@ -22,4 +22,4 @@ Cole no ElevenLabs só o texto, sem o tempo.
 01:59.5 | Por dentro, são seis microsserviços, um gateway de entrada, banco de dados e mensageria. E a jornada completa é testada de ponta a ponta.
 02:10.5 | O projeto está alinhado ao ODS três da ONU: Saúde e Bem-Estar.
 02:16.5 | Um Trabalho de Conclusão de Semestre de Sistemas de Informação, no Centro Universitário FMU.
-02:23.5 | SangueConecta: conectando doadores a vidas que precisam de ajuda. Obrigado!
+02:25.7 | SangueConecta: conectando doadores a vidas que precisam de ajuda. Obrigado!

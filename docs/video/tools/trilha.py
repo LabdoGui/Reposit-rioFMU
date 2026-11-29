@@ -14,7 +14,11 @@ from scipy.io import wavfile
 from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 44100
-DUR = 150.5
+DUR = 157.1
+# marcos do final (iguais aos de index.html, cena S15 a partir de 136,1 s)
+POUSO = 145.0                                       # a gota pousa no meio da equipe
+FOTO = 152.5                                        # flash da foto da equipe
+CHEGADAS = (138.75, 139.2, 139.2, 139.65, 139.65, 140.1)   # cada um chega ao lugar
 N = int(SR * (DUR + 0.5))
 RNG = np.random.default_rng(2026)
 OUT = Path(__file__).resolve().parents[1] / "assets" / "trilha.wav"
@@ -165,6 +169,33 @@ def click():
     return (np.sin(2 * np.pi * 1800 * t) * 0.6 + bandpass(RNG.standard_normal(n), 2000, 6000) * 0.4) * np.exp(-t / 0.012)
 
 
+def pop(f=1000):
+    """'Plim' curto que sobe de tom (nome aparecendo, balão)."""
+    n = int(0.12 * SR)
+    t = t_axis(n)
+    ph = 2 * np.pi * np.cumsum(f * (1 + 0.6 * t / 0.12)) / SR
+    return np.sin(ph) * np.exp(-t / 0.035) * np.minimum(1, t / 0.003)
+
+
+def beep(f=1046):
+    n = int(0.16 * SR)
+    t = t_axis(n)
+    return (np.sin(2 * np.pi * f * t) + 0.2 * np.sin(4 * np.pi * f * t)) * np.exp(-t / 0.07) * np.minimum(1, t / 0.004)
+
+
+def shutter():
+    """Clique de câmera: dois estalos curtos."""
+    out = np.zeros(int(0.25 * SR))
+    for k, (dt, g) in enumerate(((0.0, 1.0), (0.07, 0.7))):
+        n = int(0.05 * SR)
+        t = t_axis(n)
+        s = bandpass(RNG.standard_normal(n), 1800, 7000) * np.exp(-t / 0.008) * g
+        s += np.sin(2 * np.pi * (700 + 300 * k) * t) * np.exp(-t / 0.01) * 0.5 * g
+        j = int(dt * SR)
+        out[j : j + n] += s
+    return out
+
+
 def chime(root=81, dur=2.2):
     """Brilho de conquista: notas agudas em arpejo rápido."""
     out = np.zeros(int(dur * SR))
@@ -202,11 +233,11 @@ def intensity(t):
         return 2        # o problema: clima contido, sem batida
     if 104.1 <= t < 112.1:
         return 2        # privacidade: mais sóbrio
-    if t >= 142.7:
-        return 0        # encerramento
-    if 136.1 <= t < 142.7:
-        return 2        # créditos
-    return 3
+    if t >= FOTO:
+        return 0        # foto da equipe: só o acorde final
+    if 136.1 <= t < POUSO:
+        return 2        # créditos: a equipe entra andando
+    return 3            # (inclui a comemoração depois que a gota pousa)
 
 
 # pad de abertura (escuro) e pads da música
@@ -215,25 +246,26 @@ intro = lowpass(intro * adsr(len(intro), 1.5, 1.2), 700)
 add(music, 0.0, intro, 0.22)
 
 t = GRID0
-while t < 142.7 + 0.01:
+while t < FOTO:
     _, notes = chord_at(t + 0.01)
-    seg = 2 * BAR + 1.2
+    seg = min(2 * BAR, FOTO - t) + 1.2
     for i, m in enumerate(notes):
         p = pad_note(midi(m), seg, 0.8) * adsr(int(seg * SR), 0.9, 1.4)
         add(music, t - 0.2, lowpass(p, 2600), 0.06, pan=(-0.5 + i / 3))
     t += 2 * BAR
 
-# acorde final (C → Am sus) segurado até o fim
+# acorde final (C maior) segurado depois da foto, até o fim
+final = DUR + 0.5 - (FOTO - 0.2)
 for i, m in enumerate((48, 55, 60, 64, 67, 74)):
-    p = pad_note(midi(m), 8.6, 0.6) * adsr(int(8.6 * SR), 1.2, 3.0)
-    add(music, 142.4, lowpass(p, 2200), 0.07, pan=(-0.6 + i * 0.24))
+    p = pad_note(midi(m), final, 0.6) * adsr(int(final * SR), 0.6, 3.0)
+    add(music, FOTO - 0.2, lowpass(p, 2200), 0.075, pan=(-0.6 + i * 0.24))
 
 # arpejo, baixo, bumbo e chimbal na grade de colcheias
 ARP = [0, 1, 2, 3, 2, 1, 2, 3]
 step = BEAT / 2
 k = 0
 t = GRID0
-while t < 142.7:
+while t < FOTO:
     lvl = intensity(t)
     root, notes = chord_at(t + 0.001)
     pos = k % 8                      # posição no compasso (colcheias)
@@ -288,12 +320,25 @@ for m in (66.4, 67.8, 69.2, 69.45):                 # medalhas
 add(music, 69.26, chime(88, 2.4), 0.08)             # subiu de nível
 add(music, 61.9 + 1.2, chime(79, 1.6), 0.05)        # declaração autêntica
 
-# encerramento: impacto, batimentos e brilho final
-add(dry, 141.0, riser(1.9), 0.09)
-add(dry, 143.0, boom() * 0.8, 0.45)
-add(music, 143.4, chime(72, 3.0), 0.09)
-for hb in (145.7, 146.9, 148.1):
-    add(dry, hb + 0.08, heartbeat(), 0.45)
+# encerramento: a equipe entra, a gota cai no meio dela, comemoração e foto
+for k, tp in enumerate(CHEGADAS):                   # nome aparece sobre cada um
+    add(dry, tp, pop(900 + 120 * k), 0.13, pan=-0.5 + k * 0.2)
+add(dry, 143.6, whoosh(0.9, True), 0.05)            # abrem espaço
+add(dry, POUSO - 0.7, whoosh(0.75, False), 0.11)    # a gota cai
+add(dry, POUSO, boom() * 0.8, 0.5)
+add(dry, POUSO, splash(), 0.25)
+add(music, POUSO + 0.4, chime(76, 2.6), 0.09)       # "Obrigado pela colaboração!"
+for k in range(6):                                  # balões
+    add(dry, 146.7 + k * 0.42, pop(1300 + 90 * k), 0.1, pan=-0.5 + k * 0.2)
+for k, m in enumerate((72, 74, 76, 79, 81, 84)):    # "ola"
+    add(music, 149.9 + k * 0.14, pluck(midi(m), 0.8, 0.2), 0.12, pan=-0.5 + k * 0.2)
+for k, tb in enumerate((FOTO - 1.2, FOTO - 0.8, FOTO - 0.4)):   # 3, 2, 1
+    add(dry, tb, beep(1046 if k < 2 else 1568), 0.12)
+add(dry, FOTO - 0.4, whoosh(0.5, True), 0.06)       # pulo
+add(dry, FOTO, shutter(), 0.5)                      # clique da câmera
+add(music, FOTO + 0.05, chime(84, 3.0), 0.1)
+for hb in (FOTO + 1.6, FOTO + 2.8):                 # batimentos, como na abertura
+    add(dry, hb, heartbeat(), 0.3)
 
 # ------------------------------------------------------------------ mixagem
 duck = 1 - 0.32 * kick_env                          # pad "respira" com o bumbo

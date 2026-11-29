@@ -1,11 +1,13 @@
 # Vídeo de apresentação do SangueConecta
 
-**Arquivos** (2min30s · 1920×1080 · 30 fps):
+**Arquivos** (2min37s · 1920×1080 · 30 fps):
 
 - [`sangueconecta-apresentacao-narrado.mp4`](sangueconecta-apresentacao-narrado.mp4): com narração (voz do ElevenLabs) e trilha sonora;
 - [`sangueconecta-apresentacao.mp4`](sangueconecta-apresentacao.mp4): só com a trilha, para quem apresenta narrar ao vivo.
 
-Vídeo animado que apresenta o projeto: o problema, a solução, os três perfis (doador, equipe e administração), as telas reais do app, o reconhecimento dos doadores, a privacidade (LGPD), o app instalável (PWA), a arquitetura, o ODS 3 e a equipe. Termina com a logo e um QR code para a [demonstração](https://labdogui.github.io/Reposit-rioFMU/sangueconecta/).
+Vídeo animado que apresenta o projeto: o problema, a solução, os três perfis (doador, equipe e administração), as telas reais do app, o reconhecimento dos doadores, a privacidade (LGPD), o app instalável (PWA), a arquitetura e o ODS 3.
+
+No final, a equipe aparece como seis bonequinhos com o nome de cada um e a altura proporcional. Eles entram andando, a gota 3D da logo cai no meio deles, todos comemoram e agradecem pela colaboração, com o link do [repositório no GitHub](https://github.com/LabdoGui/Reposit-rioFMU) e um QR code. O vídeo fecha com uma "foto da equipe" em polaroide.
 
 As telas que aparecem no vídeo são capturas da própria demonstração do SangueConecta, com os dados fictícios do seed. A trilha é original, sintetizada pelo script `tools/trilha.py` (sem músicas de terceiros).
 
@@ -35,7 +37,7 @@ A versão narrada usa a gravação `assets/narracao-elevenlabs.mp3`, feita no El
 | 01:59 | Por dentro, são seis microsserviços, um gateway de entrada, banco de dados e mensageria. E a jornada completa é testada de ponta a ponta. |
 | 02:10 | O projeto está alinhado ao ODS três da ONU: Saúde e Bem-Estar. |
 | 02:16 | Um Trabalho de Conclusão de Semestre de Sistemas de Informação, no Centro Universitário FMU. |
-| 02:23 | SangueConecta: conectando doadores a vidas que precisam de ajuda. Obrigado! |
+| 02:25 | SangueConecta: conectando doadores a vidas que precisam de ajuda. Obrigado! |
 
 ## Como o vídeo é feito
 

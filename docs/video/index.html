@@ -98,7 +98,7 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden}
 #s1light{background:var(--linen);clip-path:circle(0px at 960px 560px)}
 #s1rip{position:absolute;left:960px;top:677px}
 #s1rip i{position:absolute;width:280px;height:76px;left:-140px;top:-38px;border-radius:50%;border:3px solid rgba(255,255,255,.6)}
-#s1drop,#s16drop{position:absolute;width:300px;height:300px;transform-origin:50% 95%;z-index:3}
+#s1drop{position:absolute;width:300px;height:300px;transform-origin:50% 95%;z-index:3}
 #s1drop{left:810px;top:390px}
 .logo-row{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px}
 .logo-row .slot{width:250px;height:250px;flex:none}
@@ -306,24 +306,41 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden}
 #s14 .chip .ic{color:var(--sdg)}
 #s14ecg{position:absolute;left:0;top:800px}
 
-/* ---------- S15 equipe ---------- */
-.mb{position:absolute;width:500px;height:118px;display:flex;align-items:center;gap:22px;padding:0 28px}
-.mb .av{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 25px/1 Jakarta;flex:none}
-.mb b{font:700 25px/1.25 Jakarta;letter-spacing:-.01em}
-#s15or{position:absolute;left:560px;top:760px;width:800px;height:120px;display:flex;align-items:center;gap:24px;padding:0 34px}
-#s15or .ib{width:72px;height:72px;background:var(--pet);color:#fff;font-size:36px}
-#s15or small{display:block;font:700 18px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--pet)}
-#s15or b{display:block;font:700 30px/1.2 Jakarta;letter-spacing:-.01em;margin-top:8px}
-
-/* ---------- S16 final ---------- */
-#s16drop{left:810px;top:180px}
-#s16rings i{position:absolute;left:0;top:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:3px solid rgba(211,10,4,.35)}
-#s16qr{position:absolute;left:560px;top:690px;width:800px;height:200px;display:flex;align-items:center;gap:34px;padding:0 34px}
-#s16qr .q{width:150px;height:150px;flex:none}
-#s16qr small{display:block;font:700 18px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--carmim)}
-#s16qr b{display:block;font:800 34px/1.15 Jakarta;letter-spacing:-.02em;margin-top:10px}
-#s16qr span{display:block;font:500 21px/1.3 Inter;color:var(--pet);margin-top:10px}
-#s16qr em{display:block;font:400 18px/1.3 Inter;color:var(--muted);margin-top:6px;font-style:normal}
+/* ---------- S15 equipe e encerramento ---------- */
+#s15photo{background:radial-gradient(ellipse at 50% 62%,#FFFFFF 0%,#FAF8F6 52%,#F2EBE6 100%);transform-origin:960px 585px}
+#s15floor{position:absolute;left:0;right:0;top:840px;bottom:0;background:linear-gradient(#ECE2DA,#F6F1EC 70%)}
+#s15floor::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:rgba(163,18,58,.12)}
+#s15glow{position:absolute;left:660px;top:390px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(211,10,4,.22),rgba(211,10,4,0) 62%)}
+#s15rings{position:absolute;left:960px;top:842px}
+#s15rings i{position:absolute;width:320px;height:70px;left:-160px;top:-35px;border-radius:50%;border:3px solid rgba(163,18,58,.45)}
+#s15drop{position:absolute;left:780px;top:498px;width:360px;height:360px;transform-origin:50% 95%;z-index:2;filter:drop-shadow(0 20px 24px rgba(163,18,58,.25))}
+#s15hearts i{position:absolute;left:947px;top:650px;width:28px;height:28px;color:var(--carmim)}
+#s15hearts i svg{width:100%;height:100%}
+.shadow{position:absolute;left:0;top:0;width:130px;height:24px;margin:-12px 0 0 -65px;border-radius:50%;background:rgba(31,35,40,.15)}
+.ch{position:absolute;left:0;top:0;width:160px;height:400px;transform-origin:0 0;z-index:3}
+.ch svg{display:block;width:160px;height:400px;overflow:visible}
+.tagw,.bubw{position:absolute;left:0;top:0;z-index:5}
+.tagc,.bubc{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.tag{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 16px 8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 10px 22px -12px rgba(31,35,40,.4);font:700 20px/1 Jakarta;letter-spacing:-.01em;color:var(--ink)}
+.tag i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.bub{position:relative;white-space:nowrap;padding:12px 20px;border-radius:20px;background:#fff;border:3px solid var(--c);font:800 23px/1 Jakarta;letter-spacing:-.01em;color:var(--ink);
+  box-shadow:0 14px 26px -14px rgba(31,35,40,.45)}
+.bub::after{content:'';position:absolute;left:50%;bottom:-13px;width:20px;height:20px;margin-left:-10px;background:#fff;border-right:3px solid var(--c);border-bottom:3px solid var(--c);transform:rotate(45deg)}
+.cf{position:absolute;left:0;top:0;width:22px;height:22px}
+.cf svg{width:100%;height:100%;display:block}
+#s15pol{position:absolute;left:458px;top:382px;width:1004px;height:450px;background:#fff;border-radius:8px;transform-origin:502px 193px;
+  box-shadow:0 46px 90px -34px rgba(31,35,40,.5),0 0 0 1px rgba(31,35,40,.06)}
+#s15pol .pcap{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;align-items:center;gap:12px;font:800 30px/1 Jakarta;letter-spacing:-.02em;color:var(--ink)}
+#s15pol .pcap svg{width:30px;height:30px;color:var(--carmim)}
+#s15pol .tape{position:absolute;left:50%;top:-24px;width:190px;height:48px;margin-left:-95px;background:rgba(163,18,58,.2);rotate:4deg}
+#s15gh{position:absolute;left:50%;top:880px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:16px 34px 16px 16px;white-space:nowrap;z-index:7}
+#s15gh .q{width:100px;height:100px;flex:none}
+#s15gh .gh{width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+#s15gh .gh svg{width:34px;height:34px}
+#s15gh b{display:block;font:800 33px/1.1 Jakarta;letter-spacing:-.02em}
+#s15gh span{display:block;font:500 17px/1.35 Inter;color:var(--muted);margin-top:6px}
+#s15flash{background:#fff;z-index:20}
 </style>
 </head>
 <body>
@@ -628,30 +645,28 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden}
     <svg id="s14ecg" width="1920" height="200" viewBox="0 0 1920 200"><path id="s14path" d="M0 120 H520 L560 120 L585 60 L610 170 L640 20 L672 150 L700 120 H1180 L1220 120 L1245 60 L1270 170 L1300 20 L1332 150 L1360 120 H1920" fill="none" stroke="#A3123A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle id="s14dot" r="11" fill="#D30A04"/></svg>
   </section>
 
-  <!-- ===================== S15 · Quem fez ===================== -->
+  <!-- ===================== S15 · Equipe, agradecimento e foto final ===================== -->
   <section class="scene" id="s15">
-    <div class="eyebrow center" id="s15eb" style="top:120px">Quem fez</div>
-    <h1 class="title center" id="s15t" style="top:165px;font-size:72px">Trabalho de Conclusão de Semestre</h1>
-    <p class="lead center" id="s15l" style="top:265px;font-size:30px">Sistemas de Informação · <b style="color:var(--ink)">Centro Universitário FMU</b> · São Paulo, 2026</p>
-    <div class="card mb" style="left:195px;top:390px"><span class="av" style="background:var(--carmim)">ER</span><b>Eduarda Rodrigues Mardegan</b></div>
-    <div class="card mb" style="left:710px;top:390px"><span class="av" style="background:var(--pet)">GG</span><b>Guilherme dos Santos Gonçalves</b></div>
-    <div class="card mb" style="left:1225px;top:390px"><span class="av" style="background:var(--blue)">JB</span><b>Joao Pedro Pereira Brandao</b></div>
-    <div class="card mb" style="left:195px;top:540px"><span class="av" style="background:var(--pet)">LS</span><b>Lucas Pereira Dorado da Silva</b></div>
-    <div class="card mb" style="left:710px;top:540px"><span class="av" style="background:var(--blue)">MS</span><b>Murilo Santos Da Silva</b></div>
-    <div class="card mb" style="left:1225px;top:540px"><span class="av" style="background:var(--carmim)">PO</span><b>Paulo Henrique Noronha Oliveira</b></div>
-    <div class="card" id="s15or"><div class="ib"><i class="ic" data-i="graduation-cap"></i></div><div><small>Orientador</small><b>Prof. Gerson Lourenco Gazola</b></div></div>
-  </section>
-
-  <!-- ===================== S16 · Encerramento ===================== -->
-  <section class="scene" id="s16">
-    <div id="s16rings" class="abs" style="left:960px;top:315px"><i></i><i></i><i></i></div>
-    <div class="logo-row" id="s16logo" style="top:180px">
-      <div class="slot" id="s16slot"></div>
-      <div class="wordmark" id="s16word"><span class="r">Sangue</span><span class="b">Conecta</span></div>
+    <div id="s15pol"><i class="tape"></i><div class="pcap"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.6 2.7 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.9 0 5.7 4.1 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>Equipe SangueConecta · FMU 2026</div></div>
+    <div class="fill" id="s15photo">
+      <div id="s15floor"></div>
+      <div id="s15glow"></div>
+      <div id="s15rings"><i></i><i></i><i></i></div>
+      <div id="s15crew"></div>
+      <img id="s15drop" src="../../frontend/public/icons/icon-512.png" alt="">
+      <div id="s15hearts"></div>
+      <div id="s15labels"></div>
     </div>
-    <img id="s16drop" src="../../frontend/public/icons/icon-512.png" alt="">
-    <div class="slogan" id="s16slogan" style="top:480px">conectando doadores a vidas que precisam de ajuda.</div>
-    <div class="card" id="s16qr"><img class="q" src="assets/qr-demo.svg" alt=""><div><small>Experimente agora</small><b>Demonstração no celular ou no computador</b><span>labdogui.github.io/Reposit-rioFMU/sangueconecta</span><em>sem instalar nada · dados fictícios</em></div></div>
+    <div class="fill" id="s15confetti"></div>
+    <div class="eyebrow center" id="s15eb" style="top:96px">Quem fez</div>
+    <h1 class="title center" id="s15t" style="top:140px;font-size:66px">Trabalho de Conclusão de Semestre</h1>
+    <p class="lead center" id="s15l" style="top:232px;font-size:28px">Sistemas de Informação · <b style="color:var(--ink)">Centro Universitário FMU</b> · São Paulo, 2026</p>
+    <div class="chip" id="s15or" style="position:absolute;left:50%;top:905px;transform:translateX(-50%)"><i class="ic" data-i="graduation-cap" style="color:var(--pet)"></i>Orientador: Prof. Gerson Lourenco Gazola</div>
+    <h1 class="title center" id="s15fin" style="top:62px;font-size:84px">Obrigado pela <span class="c">colaboração!</span></h1>
+    <div class="abs" id="s15sub" style="left:0;right:0;top:178px;display:flex;justify-content:center;align-items:baseline;gap:12px;font:500 27px/1 Inter;color:var(--muted)"><span class="h" style="font-size:32px"><span style="color:var(--red)">Sangue</span><span style="color:var(--blue)">Conecta</span></span>conectando doadores a vidas que precisam de ajuda.</div>
+    <div class="abs" style="left:0;right:0;top:248px;display:flex;justify-content:center"><span class="chip" id="s15cam"><i class="ic" data-i="camera"></i>Foto da equipe em <b id="s15cnt" style="display:inline-block;min-width:18px;text-align:center;font:800 26px/1 Jakarta;color:var(--carmim)">3</b></span></div>
+    <div class="card" id="s15gh"><img class="q" src="assets/qr-github.svg" alt=""><span class="gh"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><div><b>github.com/LabdoGui/Reposit-rioFMU</b><span>código, documentação e este vídeo<br>demonstração: labdogui.github.io/Reposit-rioFMU/sangueconecta</span></div></div>
+    <div class="fill" id="s15flash"></div>
   </section>
 
   <div id="hud"><div id="hudbar"></div><div id="hudmark"><img src="../../frontend/public/icons/icon-512.png" alt=""><span><span class="r">Sangue</span><span class="b">Conecta</span></span></div></div>
@@ -1193,45 +1208,227 @@ function S14(o, d) {
   });
 }
 
+/* ---------- bonequinhos da equipe ---------- */
+const HEART = 'M12 21s-7.5-4.6-9.6-9.2C.9 8.6 2.7 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.9 0 5.7 4.1 4.2 7.3C19.5 16.4 12 21 12 21z';
+const DROP = 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z';
+// cabelo (frente) de cada estilo, num boneco de 160 × 400 com a cabeça em (80, 62) e raio 42
+const HAIR = {
+  side: 'M37 66 C33 32 55 12 81 12 C107 12 128 30 123 64 C120 50 112 41 100 38 C86 46 62 44 46 40 C41 46 38 55 37 66 Z',
+  quiff: 'M37 62 C35 34 52 16 74 12 C82 2 104 2 112 14 C124 24 127 42 123 62 C119 48 110 40 96 38 C80 40 58 40 44 46 C40 50 38 56 37 62 Z',
+  fringe: 'M36 64 C34 30 56 13 80 13 C104 13 126 30 124 64 C121 54 118 48 114 46 L46 46 C42 50 38 56 36 64 Z',
+  wavy: 'M36 64 C33 34 54 12 80 12 C106 12 127 34 124 64 C120 52 112 44 104 46 C98 38 88 44 80 40 C72 46 62 38 56 46 C48 42 40 50 36 64 Z',
+  afro: 'M35 62 C28 36 42 14 62 9 C72 1 98 1 108 9 C128 15 135 38 126 62 C122 50 114 42 104 40 C92 44 70 44 56 40 C46 44 40 52 35 62 Z',
+  long: 'M38 66 C36 30 58 14 82 14 C106 14 126 32 122 62 C116 46 100 36 86 33 C76 46 58 52 40 60 Z',
+};
+function bonecoSVG(c) {
+  const { skin, hair, shirt, pants } = c;
+  const leg = (cls, dx) => `<g class="${cls}"><rect x="-12" y="-4" width="24" height="152" rx="11" fill="${pants}"/>` +
+    `<rect x="${-16 + dx}" y="140" width="32" height="16" rx="8" fill="#fff" stroke="#D2CAC3" stroke-width="2"/></g>`;
+  const arm = (cls) => `<g class="${cls}"><rect x="-10" y="-8" width="20" height="44" rx="10" fill="${shirt}"/>` +
+    `<rect x="-7.5" y="30" width="15" height="66" rx="7.5" fill="${skin}"/><circle cx="0" cy="99" r="10.5" fill="${skin}"/></g>`;
+  const back = c.style === 'long'
+    ? `<path d="M34 64 C30 28 54 10 80 10 C106 10 130 28 126 64 C128 100 131 132 121 160 C111 167 97 163 93 150 L67 150 C63 163 49 167 39 160 C29 132 32 100 34 64 Z" fill="${hair}"/>` : '';
+  const curls = c.style === 'afro'
+    ? [[50, 24], [68, 13], [90, 12], [108, 22], [60, 33], [80, 28], [100, 33]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#2E2420"/>`).join('') : '';
+  const lashes = c.fem ? '<path d="M60 63 L55 59 M100 63 L105 59" stroke="#1F2328" stroke-width="2.6" stroke-linecap="round"/>' : '';
+  const clip = c.fem ? '<rect x="100" y="27" width="16" height="7" rx="3.5" fill="#F5B971" transform="rotate(28 108 30)"/>' : '';
+  const blush = c.dark ? 'rgba(214,92,104,.32)' : 'rgba(231,96,120,.3)';
+  return `<svg viewBox="0 0 160 400">
+    ${leg('lL', -4)}${leg('lR', 4)}
+    ${back}
+    ${arm('aL')}${arm('aR')}
+    <rect x="70" y="90" width="20" height="22" fill="${skin}"/>
+    <rect x="44" y="106" width="72" height="146" rx="26" fill="${shirt}"/>
+    <path d="M67 105 Q80 122 93 105 Z" fill="${skin}"/>
+    <path d="${DROP}" fill="#fff" opacity=".95" transform="translate(84 134) scale(.85)"/>
+    <circle cx="38" cy="65" r="9" fill="${skin}"/><circle cx="122" cy="65" r="9" fill="${skin}"/>
+    <circle cx="80" cy="62" r="42" fill="${skin}"/>
+    <circle cx="57" cy="78" r="7" fill="${blush}"/><circle cx="103" cy="78" r="7" fill="${blush}"/>
+    <path d="M57 53 Q65 48 72 52 M88 52 Q95 48 103 53" stroke="${hair}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <g class="eyes"><ellipse cx="66" cy="65" rx="4.4" ry="5.4" fill="#1F2328"/><ellipse cx="94" cy="65" rx="4.4" ry="5.4" fill="#1F2328"/>
+      <circle cx="67.6" cy="63.4" r="1.4" fill="#fff"/><circle cx="95.6" cy="63.4" r="1.4" fill="#fff"/></g>
+    ${lashes}
+    <path class="mC" d="M68 80 Q80 90 92 80" stroke="#1F2328" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path class="mO" d="M67 78 Q80 97 93 78 Z" fill="#7E1A2C" stroke="#1F2328" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="${HAIR[c.style]}" fill="${hair}"/>${curls}${clip}
+  </svg>`;
+}
+
 function S15(o, d) {
-  scene('s15', o, o + d);
+  scene('s15', o, o + d, { fadeOut: 0 });
+  const G = 840;                 // chão
+  const W0 = o + 7.5;            // abrem espaço para a gota
+  const LAND = o + 8.9;          // a gota pousa
+  const FL = o + 16.4;           // flash da foto
+  const stage = $('#s15photo'), crewBox = $('#s15crew'), labels = $('#s15labels');
+
+  // ---- fase A: créditos ----
   fadeUp('#s15eb', o + 0.3);
   revealWords('#s15t', o + 0.4, 0.06);
   fadeUp('#s15l', o + 1.0, 0.8, { dy: 20 });
-  A('#s15 .mb', [{ opacity: 0, translate: '0 40px', scale: '.94' }, { opacity: 1, translate: '0 0', scale: '1' }], o + 1.4, 0.8, E.out, { stagger: 0.15 });
-  popIn('#s15 .mb .av', o + 1.55, 0.6, { stagger: 0.15, from: 0.2 });
-  fadeUp('#s15or', o + 2.6, 0.9);
-}
+  fadeUp('#s15or', o + 5.0, 0.8, { dy: 20 });
+  A('#s15eb, #s15t, #s15l, #s15or', [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -40px' }], W0 - 0.2, 0.5, E.in);
 
-function S16(o, d) {
-  scene('s16', o, o + d, { fadeOut: 0 });
-  const drop = $('#s16drop');
-  const slot = rel($('#s16slot'));
-  const S = slot.w / 300;
-  const dx = slot.x - 810 - 150 * (1 - S), dy = slot.y - 180 - 285 * (1 - S) + 8;
-  drop.style.translate = `${dx}px ${dy}px`;
-  $('#s16rings').style.left = (slot.x + slot.w / 2) + 'px';
-  $('#s16rings').style.top = (slot.y + slot.h / 2 + 15) + 'px';
-  A(drop, [{ opacity: 0, scale: `${S * 0.2} ${S * 0.2}`, rotate: '-25deg' }, { opacity: 1, scale: `${S} ${S}`, rotate: '0deg' }], o + 0.3, 0.9, E.back);
-  const chars = splitChars($('#s16word'));
-  A(chars, [{ opacity: 0, translate: '0 60px', filter: 'blur(10px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0px)' }], o + 0.7, 0.75, E.out, { stagger: 0.035 });
-  A(splitWords($('#s16slogan')), [{ translate: '0 110%' }, { translate: '0 0' }], o + 1.5, 0.8, E.out, { stagger: 0.05 });
-  A('#s16qr', [{ opacity: 0, translate: '0 60px', scale: '.94' }, { opacity: 1, translate: '0 0', scale: '1' }], o + 2.3, 0.9, E.out);
-  A('#s16qr .q', [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], o + 2.6, 0.8, E.inOut);
-  const k = (m) => `${S * m} ${S * m}`;
-  [3.0, 4.2, 5.4].forEach((t, i) => {
-    A(drop, [{ scale: k(1) }, { scale: k(1.08), offset: 0.12 }, { scale: k(1), offset: 0.26 }, { scale: k(1.05), offset: 0.38 }, { scale: k(1), offset: 0.55 }, { scale: k(1) }], o + t, 1.1, 'linear');
-    A($$('#s16rings i')[i], [{ opacity: 0.9, scale: '.8' }, { opacity: 0, scale: '2.6' }], o + t + 0.05, 1.6, E.out);
+  // ---- a equipe (esquerda → direita), altura proporcional ----
+  const CREW = [
+    { name: 'Eduarda Mardegan', h: 1.64, skin: '#F4D3BA', hair: '#5B3A26', style: 'long', shirt: '#A3123A', pants: '#33405A', fem: true, say: 'Obrigada!' },
+    { name: 'Murilo Santos', h: 1.79, skin: '#EFC5A6', hair: '#2E221C', style: 'side', shirt: '#215F8F', pants: '#2A323F', say: 'Valeu!' },
+    { name: 'Guilherme', h: 1.90, skin: '#7A4A2D', hair: '#1B1412', style: 'afro', shirt: '#0E4D64', pants: '#2D3646', dark: true, say: 'Muito obrigado!' },
+    { name: 'Paulo Noronha', h: 1.87, skin: '#F2CCB0', hair: '#7A5232', style: 'fringe', shirt: '#A3123A', pants: '#33405A', say: 'Obrigado!' },
+    { name: 'João Pedro', h: 1.83, skin: '#ECC0A0', hair: '#3E2A1E', style: 'wavy', shirt: '#215F8F', pants: '#2A323F', say: 'Valeu demais!' },
+    { name: 'Lucas Dorado', h: 1.79, skin: '#F5D7C1', hair: '#201A17', style: 'quiff', shirt: '#0E4D64', pants: '#2D3646', say: 'Obrigado!' },
+  ];
+  const ENTRY = [4, 2, 0, 1, 3, 5];   // ordem de entrada: os do meio primeiro (Guilherme, Paulo, Murilo, João, Eduarda, Lucas)
+  const GAP = [285, 495, 705, 1215, 1425, 1635];
+  CREW.forEach((c, i) => {
+    c.i = i; c.s = c.h / 1.90; c.H = 400 * c.s;
+    c.side = i < 3 ? 'L' : 'R';
+    c.row = 960 + (i - 2.5) * 235; c.gap = GAP[i];
+    c.from = c.side === 'L' ? -120 : 2040;
+    c.e0 = o + 0.8 + ENTRY[i] * 0.45;
+    c.e1 = c.e0 + Math.abs(c.row - c.from) / 520;
+    c.bub = o + 10.6 + i * 0.42;
+    c.ola = o + 13.8 + i * 0.14;
+    c.shadow = document.createElement('div'); c.shadow.className = 'shadow'; crewBox.append(c.shadow);
+    c.el = document.createElement('div'); c.el.className = 'ch'; c.el.innerHTML = bonecoSVG(c); crewBox.append(c.el);
+    c.lL = $('.lL', c.el); c.lR = $('.lR', c.el); c.aL = $('.aL', c.el); c.aR = $('.aR', c.el);
+    c.eyes = $('.eyes', c.el); c.mC = $('.mC', c.el); c.mO = $('.mO', c.el);
+    c.tagw = document.createElement('div'); c.tagw.className = 'tagw';
+    c.tagw.innerHTML = `<div class="tagc"><div class="tag" style="--c:${c.shirt}"><i></i>${c.name}</div></div>`;
+    c.bubw = document.createElement('div'); c.bubw.className = 'bubw';
+    c.bubw.innerHTML = `<div class="bubc"><div class="bub" style="--c:${c.shirt}">${c.say}</div></div>`;
+    labels.append(c.tagw, c.bubw);
+    popIn($('.tag', c.tagw), c.e1 - 0.1, 0.5, { from: 0.3 });
+    A($('.bub', c.bubw), [{ opacity: 0, scale: '.3', translate: '0 20px' }, { opacity: 1, scale: '1', translate: '0 0' }], c.bub, 0.45, E.back);
+    fadeOut($('.bub', c.bubw), c.bub + 1.6, 0.3);
   });
+
+  const posX = (c, t) => {
+    if (t < c.e0) return c.from;
+    if (t < c.e1) { const p = (t - c.e0) / (c.e1 - c.e0); return c.from + (c.row - c.from) * (1 - Math.pow(1 - p, 1.5)); }
+    if (t < W0) return c.row;
+    if (t < W0 + 0.9) return c.row + (c.gap - c.row) * easeInOut((t - W0) / 0.9);
+    return c.gap;
+  };
+  const env = (t, a, b, fi = 0.22, fo = 0.28) => clamp(Math.min((t - a) / fi, (b - t) / fo));
+  const hop = (t, a, dur, hgt) => (t > a && t < a + dur ? -hgt * Math.sin((Math.PI * (t - a)) / dur) : 0);
+  tick((t) => {
+    const tt = Math.min(t, FL);   // depois do flash, a foto congela
+    for (const c of CREW) {
+      const x = posX(c, tt), xp = posX(c, tt - 0.04);
+      const v = (x - xp) / 0.04, amt = clamp(Math.abs(v) / 260);
+      const dist = tt < W0 ? Math.abs(x - c.from) : Math.abs(c.row - c.from) + Math.abs(x - c.row);
+      const sw = Math.sin((dist / (120 * c.s)) * Math.PI);
+      let legL = 24 * sw * amt, legR = -24 * sw * amt;
+      let armL = 8 - 20 * sw * amt, armR = -8 + 20 * sw * amt;
+      let y = -Math.abs(sw) * 7 * amt + Math.sin(tt * 2.3 + c.i) * 1.3 * (1 - amt);
+      const tilt = 3 * Math.sign(v) * amt;
+      // aceno ao chegar e enquanto fala no balão (braço de fora)
+      const wave = Math.max(env(tt, c.e1 - 0.05, c.e1 + 1.5), env(tt, c.bub, c.bub + 1.7));
+      const wa = 150 + 16 * Math.sin(tt * 2 * Math.PI * 2.6);
+      if (c.side === 'L') armL += (wa - armL) * wave; else armR += (-wa - armR) * wave;
+      // braços para cima: pulo quando a gota pousa, "ola" e pulo da foto
+      const J1 = LAND + 0.1, J2 = FL - 0.4;
+      const up = Math.max(env(tt, J1 - 0.05, J1 + 0.75, 0.12, 0.3), env(tt, c.ola, c.ola + 0.6, 0.12, 0.25), env(tt, J2 - 0.1, FL + 1, 0.15, 0.3));
+      armL += (165 - armL) * up; armR += (-165 - armR) * up;
+      const jump = hop(tt, J1, 0.5, 60) + hop(tt, c.ola, 0.45, 22) + hop(tt, J2, 0.8, 75);
+      y += jump;
+      const tuck = clamp(-jump / 60) * 10;
+      legL += tuck; legR -= tuck;
+      c.el.style.transform = `translate(${x}px, ${G + y}px) rotate(${tilt}deg) scale(${c.s}) translate(-80px, -400px)`;
+      c.lL.setAttribute('transform', `translate(67 244) rotate(${legL})`);
+      c.lR.setAttribute('transform', `translate(93 244) rotate(${legR})`);
+      c.aL.setAttribute('transform', `translate(49 126) rotate(${armL})`);
+      c.aR.setAttribute('transform', `translate(111 126) rotate(${armR})`);
+      const blink = (tt + c.i * 0.83) % 3.6 < 0.13 ? 0.12 : 1;
+      c.eyes.setAttribute('transform', `translate(0 65) scale(1 ${blink}) translate(0 -65)`);
+      const happy = tt > LAND;
+      c.mC.style.display = happy ? 'none' : ''; c.mO.style.display = happy ? '' : 'none';
+      const lift = clamp(-jump / 80);
+      c.shadow.style.transform = `translate(${x}px, ${G + 4}px) scale(${(1 - lift * 0.45) * c.s})`;
+      c.shadow.style.opacity = String(1 - lift * 0.5);
+      const head = G + y - c.H;
+      c.tagw.style.transform = `translate(${x}px, ${head - 30}px)`;
+      c.bubw.style.transform = `translate(${x}px, ${head - 92 - (c.i % 2) * 18}px)`;
+    }
+  });
+
+  // ---- a gota cai no meio da equipe ----
+  const drop = $('#s15drop');
+  A(drop, [{ opacity: 0 }, { opacity: 1 }], LAND - 0.7, 0.1);
+  A(drop, [{ translate: '0 -1000px' }, { translate: '0 0' }], LAND - 0.7, 0.7, 'cubic-bezier(.55,0,1,.45)');
+  A(drop, [{ scale: '1 1' }, { scale: '1.18 .82', offset: 0.3 }, { scale: '.95 1.05', offset: 0.65 }, { scale: '1 1' }], LAND, 0.55, E.soft);
+  [o + 11.0, o + 12.2, o + 13.4].forEach((tb) => A(drop, [{ scale: '1' }, { scale: '1.07', offset: 0.12 }, { scale: '1', offset: 0.26 }, { scale: '1.04', offset: 0.38 }, { scale: '1', offset: 0.55 }, { scale: '1' }], tb, 1.1, 'linear'));
+  tick((t) => {
+    const tt = Math.min(t, FL), k = clamp((tt - LAND - 0.5) / 0.6);
+    drop.style.transform = `translateY(${-(0.5 - 0.5 * Math.cos((tt - LAND - 0.5) * 2.4)) * 16 * k}px)`;
+  });
+  A('#s15rings i', [{ scale: '.2', opacity: 0 }, { scale: '.5', opacity: 0.9, offset: 0.06 }, { scale: '4.2', opacity: 0 }], LAND, 1.6, E.out, { stagger: 0.2 });
+  A('#s15glow', [{ opacity: 0, scale: '.5' }, { opacity: 1, scale: '1' }], LAND, 0.8, E.out);
+  const hearts = $('#s15hearts'), rh = rng(31);
+  for (let i = 0; i < 12; i++) {
+    const h = document.createElement('i'); h.innerHTML = `<svg viewBox="0 0 24 24"><path d="${HEART}" fill="currentColor"/></svg>`;
+    if (i % 3 === 0) h.style.color = 'var(--red)';
+    hearts.append(h);
+    const ang = -Math.PI * (0.08 + 0.84 * (i / 11)), dist = 200 + rh() * 140;
+    A(h, [{ opacity: 0, translate: '0 0', scale: '.3' }, { opacity: 1, offset: 0.15 }, { opacity: 0, translate: `${Math.cos(ang) * dist * 1.5}px ${Math.sin(ang) * dist}px`, scale: '1.2' }], LAND + 0.05, 1.4, E.out);
+  }
+
+  // ---- agradecimento e link ----
+  revealWords('#s15fin', LAND + 0.4, 0.08);
+  fadeUp('#s15sub', LAND + 0.9, 0.8, { dy: 20 });
+  A('#s15gh', [{ opacity: 0, translate: '0 90px' }, { opacity: 1, translate: '0 0' }], LAND + 1.4, 0.9, E.out);
+  A('#s15gh .q', [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], LAND + 1.8, 0.7, E.inOut);
+
+  // ---- confete: um jato saindo da gota e depois chuva ----
+  const cfBox = $('#s15confetti'), rc = rng(77);
+  const SH = [[DROP, '#D30A04'], [HEART, '#A3123A'], ['circle', '#215F8F'], ['circle', '#0E4D64'], ['rect', '#F5B971'], [HEART, '#E37C93']];
+  const parts = [];
+  for (let i = 0; i < 100; i++) {
+    const [shape, color] = SH[i % SH.length];
+    const el = document.createElement('i'); el.className = 'cf';
+    el.innerHTML = shape === 'circle' ? `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="${color}"/></svg>`
+      : shape === 'rect' ? `<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="2" fill="${color}"/></svg>`
+      : `<svg viewBox="0 0 24 24"><path d="${shape}" fill="${color}"/></svg>`;
+    cfBox.append(el);
+    const burst = i < 34;
+    parts.push(burst
+      ? { el, burst, t0: LAND + 0.02 + rc() * 0.15, vx: (rc() - 0.5) * 1100, vy: -650 - rc() * 650, rot: (rc() - 0.5) * 900, sc: 0.7 + rc() * 0.7 }
+      : { el, burst, t0: LAND + 0.3 + rc() * 11.5, x: rc() * 1920, v: 160 + rc() * 170, amp: 15 + rc() * 40, f: 0.5 + rc() * 1.1, ph: rc() * 6, rot: (rc() - 0.5) * 400, sc: 0.6 + rc() * 0.8 });
+  }
+  tick((t) => {
+    for (const p of parts) {
+      const dt = t - p.t0;
+      if (dt < 0) { p.el.style.opacity = '0'; continue; }
+      let x, y;
+      if (p.burst) { x = 949 + p.vx * dt; y = 680 + p.vy * dt + 700 * dt * dt; }
+      else { x = p.x + Math.sin(dt * p.f * 2 * Math.PI + p.ph) * p.amp; y = -40 + p.v * dt; }
+      p.el.style.opacity = y > 1110 ? '0' : '1';
+      p.el.style.transform = `translate(${x}px, ${y}px) rotate(${p.rot * dt}deg) scale(${p.sc})`;
+    }
+  });
+
+  // ---- foto da equipe ----
+  popIn('#s15cam', FL - 1.35, 0.5, { from: 0.5 });
+  const cnt = $('#s15cnt');
+  tick((t) => { cnt.textContent = t < FL - 0.8 ? '3' : t < FL - 0.4 ? '2' : '1'; });
+  [FL - 1.2, FL - 0.8, FL - 0.4].forEach((tc) => A(cnt, [{ scale: '1.7' }, { scale: '1' }], tc, 0.3, E.out));
+  fadeOut('#s15cam', FL - 0.06, 0.1);
+  A('#s15flash', [{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 0 }], FL - 0.06, 0.75, E.soft);
+  A(stage, [{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: 'inset(300px 160px 210px 160px round 6px)' }], FL, 0.03, 'linear');
+  A(stage, [{ transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }, { transform: 'translate(0px, -10px) rotate(-2.5deg) scale(.6)' }], FL + 0.05, 0.85, E.out);
+  A('#s15pol', [{ opacity: 0, transform: 'scale(1.667) rotate(0deg)' }, { opacity: 1, transform: 'scale(1) rotate(-2.5deg)' }], FL + 0.05, 0.85, E.out);
+  popIn('#s15pol .tape', FL + 0.6, 0.5, { from: 0.4 });
+  fadeUp('#s15pol .pcap', FL + 0.8, 0.8, { dy: 16 });
 }
 
 /* ================= montagem ================= */
 const SCHEDULE = [
   [S1, 0, 8.0], [S2, 7.6, 11.4], [S3, 18.6, 10.4], [S4, 28.6, 8.4], [S5, 36.6, 9.7], [S6, 45.6, 10.4],
   [S7, 55.6, 9.4], [S8, 64.6, 10.2], [S9, 74.1, 10.7], [S10, 84.1, 20.4], [S11, 104.1, 8.4], [S12, 112.1, 7.4],
-  [S13, 119.1, 11.4], [S14, 130.1, 6.4], [S15, 136.1, 7.0], [S16, 142.7, 7.8],
+  [S13, 119.1, 11.4], [S14, 130.1, 6.4], [S15, 136.1, 21.0],
 ];
-const DURATION = 150.5;
+const DURATION = 157.1;
 
 function build() {
   $$('.ic[data-i]').forEach((el) => { el.innerHTML = icon(el.dataset.i, el.dataset.sw || 2); });
