@@ -131,15 +131,18 @@ jobs:
           ref: gh-pages
           path: pages
 
-      - name: Publicar em gh-pages/sangueconecta e gh-pages/video
+      - name: Publicar em gh-pages/sangueconecta, gh-pages/video e o 404.html
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        # Só as pastas sangueconecta e video são trocadas; o resto do gh-pages fica como está.
+        # Só as pastas sangueconecta e video e o 404.html da raiz são trocados; o resto do
+        # gh-pages fica como está. O 404.html leva quem digita uma rota sem #
+        # (…/sangueconecta/admin) para a mesma rota com # (…/sangueconecta/#/admin).
         run: |
           rm -rf pages/sangueconecta pages/video
           cp -r site pages/sangueconecta
           cp -r site-video pages/video
+          cp frontend/pages/404.html pages/404.html
           cd pages
-          git add -A sangueconecta video
+          git add -A sangueconecta video 404.html
           if git diff --cached --quiet; then
             echo "A demonstração publicada já está atualizada."
             exit 0
