@@ -1,0 +1,61 @@
+name: Prévia de performance (temporário)
+
+# Temporário: só roda neste ramo de trabalho. Constrói a demonstração do Pages,
+# confere formatação, tipos e a jornada E2E, e guarda o build e os logs no ramo
+# tmp-perf-preview para medição. Sai antes do merge.
+
+on:
+  push:
+    branches: [claude/performance-demo]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmp-perf-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Verificações e build
+        run: |
+          mkdir -p /tmp/out
+          status=ok
+          npm run format:check > /tmp/out/format.log 2>&1 || status=fail
+          npm run typecheck -w @pulso/frontend > /tmp/out/typecheck.log 2>&1 || status=fail
+          npm run build:demo:pages -w @pulso/frontend > /tmp/out/build-pages.log 2>&1 || status=fail
+          (cd frontend && npx vite build --mode demo) > /tmp/out/build-single.log 2>&1 || status=fail
+          echo "$status" > /tmp/out/status.txt
+          if [ -d frontend/dist-pages ]; then cp -r frontend/dist-pages /tmp/out/site; fi
+          ls -la frontend/dist-demo > /tmp/out/dist-demo.txt 2>&1 || true
+
+      - name: Jornada E2E na versão do Pages
+        run: |
+          npx playwright install --with-deps chromium > /tmp/out/playwright-install.log 2>&1
+          cd frontend
+          nohup npx vite preview --mode demo --config vite.pages.config.ts --port 4173 --strictPort > /tmp/out/preview.log 2>&1 &
+          for _ in $(seq 1 30); do curl -sf http://localhost:4173/demo.html > /dev/null && break; sleep 1; done
+          cd ..
+          BASE_URL=http://localhost:4173/demo.html npm run e2e:ui > /tmp/out/e2e.log 2>&1 && echo ok > /tmp/out/e2e-status.txt || echo fail > /tmp/out/e2e-status.txt
+
+      - name: Guardar no ramo tmp-perf-preview
+        if: always()
+        run: |
+          cd /tmp/out
+          echo "${GITHUB_SHA}" > commit.txt
+          git init -q -b tmp-perf-preview
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Prévia ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp-perf-preview

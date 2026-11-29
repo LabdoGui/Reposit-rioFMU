@@ -2,46 +2,16 @@
  * Demonstração no navegador: instala um "servidor" em memória que responde às
  * rotas /api/v1 com os mesmos dados fictícios e as mesmas regras do back-end.
  * Nada sai do aparelho; os dados ficam guardados localmente e recomeçam a cada dia.
+ *
+ * Para a primeira tela aparecer logo, só a interceptação do fetch fica aqui: as
+ * rotas e regras (server.ts) chegam num arquivo à parte, e os dados fictícios são
+ * montados num worker. As requisições feitas antes disso esperam o servidor ficar pronto.
  */
-import { buildSeedDataset } from '@backend/libs/common/src/seed/dataset';
-import { flushEvents } from './core/events';
-import { handle, isApiUrl, setAfterRequest, setTokenResolver } from './core/http';
-import {
-  STATE_VERSION,
-  discardState,
-  flushPendingSave,
-  loadSaved,
-  scheduleSave,
-  setState,
-  type DemoState,
-  type SeedContext,
-} from './core/state';
-import { todayLocal } from './core/support';
-import { registerClinical, seedClinical } from './modules/clinical';
-import { registerEngagement, seedEngagement } from './modules/engagement';
-import { registerGateway } from './modules/gateway';
-import { registerIdentity, resolveAccessToken, seedIdentity } from './modules/identity';
-import { registerInventory, seedInventory } from './modules/inventory';
-import { registerNotification, seedNotification } from './modules/notification';
-import { registerScheduling, seedScheduling } from './modules/scheduling';
+import { handle, isApiUrl } from './core/http';
+import { discardState } from './core/state';
 
 /** Pequena espera em cada resposta, para a interface mostrar os estados de carregamento. */
 const LATENCY_MS = 120;
-
-export function createInitialState(today: string): DemoState {
-  const ctx: SeedContext = { dataset: buildSeedDataset(today), today };
-  return {
-    version: STATE_VERSION,
-    seededOn: today,
-    identity: seedIdentity(ctx),
-    scheduling: seedScheduling(ctx),
-    clinical: seedClinical(ctx),
-    inventory: seedInventory(ctx),
-    engagement: seedEngagement(ctx),
-    notification: seedNotification(ctx),
-    audit: [],
-  };
-}
 
 let installed = false;
 
@@ -49,27 +19,7 @@ export function installDemoServer(options: { latencyMs?: number } = {}): void {
   if (installed) return;
   installed = true;
 
-  const today = todayLocal();
-  setState(loadSaved(today) ?? createInitialState(today));
-
-  registerIdentity();
-  registerScheduling();
-  registerClinical();
-  registerInventory();
-  registerEngagement();
-  registerNotification();
-  registerGateway();
-
-  setTokenResolver(resolveAccessToken);
-  setAfterRequest(() => {
-    flushEvents();
-    scheduleSave();
-  });
-  scheduleSave();
-  window.addEventListener('pagehide', flushPendingSave);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') flushPendingSave();
-  });
+  const ready = import('./server').then(({ startServer }) => startServer());
 
   const latency = options.latencyMs ?? LATENCY_MS;
   const realFetch = window.fetch.bind(window);
@@ -88,6 +38,7 @@ export function installDemoServer(options: { latencyMs?: number } = {}): void {
       };
     }
     if (latency > 0) await new Promise((resolve) => setTimeout(resolve, latency));
+    await ready;
     return handle(url, requestInit);
   };
 }

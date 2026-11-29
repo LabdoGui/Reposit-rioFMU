@@ -120,7 +120,8 @@ jobs:
   demo:
     name: Demonstração no navegador (jornada E2E)
     # A demonstração roda o mesmo front-end com um servidor simulado na página
-    # (frontend/src/demo). Sem Docker: só o build de arquivo único e os 22 passos.
+    # (frontend/src/demo). Sem Docker: só o build da versão publicada no GitHub
+    # Pages (arquivos separados) e os 22 passos.
     needs: build-test
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -139,13 +140,13 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
 
-      - name: Construir a demonstração (arquivo único)
-        run: npm run build:demo -w @pulso/frontend
+      - name: Construir a demonstração (versão do GitHub Pages)
+        run: npm run build:demo:pages -w @pulso/frontend
 
       - name: Servir a demonstração
         working-directory: frontend
         run: |
-          nohup npx vite preview --mode demo --port 4173 --strictPort > /tmp/vite-preview.log 2>&1 &
+          nohup npx vite preview --mode demo --config vite.pages.config.ts --port 4173 --strictPort > /tmp/vite-preview.log 2>&1 &
           for _ in $(seq 1 30); do curl -sf http://localhost:4173/demo.html > /dev/null && exit 0; sleep 1; done
           cat /tmp/vite-preview.log
           exit 1
