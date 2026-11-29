@@ -62,6 +62,35 @@ Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora
 
 O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
 
+## Evolução do projeto (Checkpoint 2)
+
+No **Checkpoint 1** (19 a 23/10/2026) apresentamos a proposta: o problema, a solução, a arquitetura e o plano. Para o **Checkpoint 2**, o SangueConecta virou um sistema funcionando, com demonstração pública, app instalável e vídeo de apresentação.
+
+| Quando (2026) | O que aconteceu |
+|---|---|
+| 16/10 | Proposta técnica e acadêmica ([documentos 01 a 15](#documentação-do-projeto)) |
+| 16 a 19/10 | As [14 fases](#status-do-desenvolvimento) implementadas: 6 microsserviços e gateway em NestJS, front-end em React, login, mensageria e as áreas do doador, da equipe e da administração, com testes de ponta a ponta |
+| 19 a 23/10 | **Checkpoint 1** |
+| 19/10 | O projeto abre no GitHub Codespaces, sem instalar nada |
+| 22 a 24/10 | [Demonstração](https://labdogui.github.io/Reposit-rioFMU/sangueconecta/) que roda só no navegador, com link público |
+| 24/10 | Nova marca: o app, que se chamava "Pulso", passa a ser o **SangueConecta**, com logo e slogan |
+| 31/10 | README com o projeto, o documento consolidado, as premiações e as APIs |
+| 05/11 | Planilhas Excel nos Relatórios e no Banco de Sangue |
+| 09/11 | App instalável no celular e no computador (PWA) e documentação alinhada ao código |
+| 12 e 13/11 | Página inicial com a gota 3D que segue o mouse, ícone do app em 3D e publicação automática da demonstração |
+| 19 a 29/11 | [Vídeo de apresentação](#vídeo-de-apresentação) animado, com narração e a equipe no final |
+
+**O que mudou em relação à proposta:**
+
+- Back-end em **Node.js + NestJS + Prisma**, no lugar de Spring Boot. A arquitetura de 6 microsserviços com API Gateway continua a mesma.
+- **4 perfis fixos** (doador, colaborador, enfermeiro e administrador), no lugar de 6.
+- **Estoque central único** no MVP, sem estoque separado por unidade.
+- Pontos por **comparecimento**, configurável para "por doação".
+- Avisos na **central de notificações** do app (o sino). O envio de e-mail ficou para depois.
+- O nome mudou de "Pulso" para **SangueConecta**.
+
+**Em números:** 6 microsserviços e 1 API Gateway, 14 fases entregues, cada uma com critério de pronto, os 22 passos da jornada testados de ponta a ponta (pela API e pelas telas) e mais de 50 mil linhas de TypeScript.
+
 ## Identidade visual
 
 ### Logotipo
@@ -133,6 +162,7 @@ O guia completo, com escala tipográfica, componentes e identidade de cada tela,
 
 - [Integrantes do grupo](#integrantes-do-grupo)
 - [Sobre o projeto](#sobre-o-projeto)
+- [Evolução do projeto (Checkpoint 2)](#evolução-do-projeto-checkpoint-2)
 - [Identidade visual](#identidade-visual)
 - [Objetivo](#objetivo)
 - [ODS 3 — Saúde e Bem-Estar](#ods-3--saúde-e-bem-estar)
