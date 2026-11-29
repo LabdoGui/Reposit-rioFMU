@@ -130,7 +130,7 @@
 | Risco | Controle |
 |---|---|
 | Injeção (SQL) | JPA com parâmetros; proibido concatenar SQL; consultas nativas só com `:param` |
-| XSS | React escapa por padrão; proibido `dangerouslySetInnerHTML` com dados do usuário; **CSP** restritiva (`default-src 'self'`); templates de e-mail e PDF com escape |
+| XSS | React escapa por padrão; proibido `dangerouslySetInnerHTML` com dados do usuário; **CSP** restritiva (`default-src 'self'`; a única origem externa é o VLibras, em `vlibras.gov.br` e na pasta do governo no jsDelivr, carregado só quando a pessoa ativa o botão de Libras); templates de e-mail e PDF com escape |
 | CSRF | API stateless com Bearer (imune por padrão); refresh com SameSite + cabeçalho |
 | CORS | Lista explícita de origens no gateway; credenciais só para a origem do frontend |
 | BOLA/IDOR (API1:2023) | Verificação de posse e escopo em todo acesso por ID |

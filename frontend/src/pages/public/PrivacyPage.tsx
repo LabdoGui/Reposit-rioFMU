@@ -140,6 +140,15 @@ export function PrivacyPage() {
             conta. A participação no ranking fica na tela de Conquistas.
           </p>
         </Section>
+
+        <Section id="libras" title="Tradução para Libras (VLibras)">
+          <p>
+            O botão de Libras, na lateral da tela, abre o VLibras, tradutor do governo federal. Ele
+            só é carregado se você ativar: aí o avatar vem de vlibras.gov.br e o texto que você
+            escolher traduzir é enviado a esse serviço. Nenhum dado da sua conta vai junto, e a
+            escolha de manter o VLibras ativo fica guardada só neste aparelho.
+          </p>
+        </Section>
       </div>
     </PublicContainer>
   );

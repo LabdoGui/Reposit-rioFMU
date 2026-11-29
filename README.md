@@ -178,6 +178,7 @@ O guia completo, com escala tipográfica, componentes e identidade de cada tela,
 - [Contas de demonstração](#contas-de-demonstração)
 - [APIs](#apis)
 - [Estrutura do projeto](#estrutura-do-projeto)
+- [Acessibilidade](#acessibilidade)
 - [LGPD e dados fictícios](#lgpd-e-dados-fictícios)
 - [Documentação do projeto](#documentação-do-projeto)
 
@@ -594,6 +595,15 @@ O desenho completo da API está em [docs/09](docs/09-api.md) e [docs/16, item 4]
 ├─ docker-compose.yml
 └─ package.json              npm workspaces
 ```
+
+## Acessibilidade
+
+- **Teclado e leitor de tela:** foco sempre visível, link para pular ao conteúdo, rótulos em todos os campos, anúncio de troca de página e tabelas largas que rolam pelo teclado. O axe-core não aponta violações nas telas principais, e o Lighthouse dá 100 em acessibilidade.
+- **Pessoas surdas ou com deficiência auditiva:**
+  - **Libras:** um botão na lateral de todas as telas abre o VLibras, tradutor do governo federal. Ele só é carregado se a pessoa ativar (como explica a página [Privacidade](https://labdogui.github.io/Reposit-rioFMU/sangueconecta/#/privacidade) do app), e a CSP do nginx libera só os endereços dele.
+  - **Lembretes visuais:** "Adicionar à agenda" no agendamento gera um arquivo de calendário com avisos na tela na véspera e 2 horas antes, sem depender de ligação.
+  - **Vídeo de apresentação:** tem versão com legendas embutidas e legendas separadas (`.srt` e `.vtt`), em [docs/video](docs/video/README.md).
+- **Cor nunca sozinha:** situação do estoque e dos agendamentos sempre com ícone e texto.
 
 ## LGPD e dados fictícios
 
