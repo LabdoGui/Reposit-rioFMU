@@ -11,6 +11,12 @@
 
 **Experimente no celular ou no computador, sem instalar nada:** <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (demonstração no navegador com dados fictícios; contas na seção [Contas de demonstração](#contas-de-demonstração), senha `Pulso@2026`).
 
+<p align="center">
+  <a href="docs/video/sangueconecta-apresentacao-narrado.mp4"><img src="docs/video/capa.jpg" alt="Capa do vídeo de apresentação: a equipe do SangueConecta em bonequinhos, ao redor da gota da logo, agradecendo pela colaboração. Clique para assistir" width="720"></a>
+  <br>
+  <sub><b>Vídeo de apresentação</b> (2min37s, com narração): clique na imagem para assistir</sub>
+</p>
+
 O **SangueConecta** é uma plataforma web responsiva (PWA) de apoio à doação de sangue. Ela acompanha a jornada de quem doa (descoberta, cadastro, pré-triagem informativa, agendamento, lembretes, atendimento, pós-doação e incentivo à recorrência) e oferece à equipe de coleta e à gestão ferramentas para organizar a agenda, registrar o atendimento e acompanhar o estoque de sangue.
 
 Projeto **acadêmico**, desenvolvido com **dados fictícios**. Não substitui o sistema de um hemocentro nem decide quem pode doar.
@@ -49,7 +55,12 @@ O documento consolidado do trabalho está em **[docs/Projeto_SangueConecta_Docum
 
 ### Vídeo de apresentação
 
-Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora, para abrir a apresentação: **[docs/video/sangueconecta-apresentacao-narrado.mp4](docs/video/sangueconecta-apresentacao-narrado.mp4)** (sem narração: [sangueconecta-apresentacao.mp4](docs/video/sangueconecta-apresentacao.mp4)). O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
+Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora, para abrir a apresentação. Ele mostra o problema, a solução, as áreas do doador, da equipe e da administração, a privacidade, a arquitetura e o ODS 3, e termina com a equipe em bonequinhos agradecendo pela colaboração.
+
+- Com narração: **[docs/video/sangueconecta-apresentacao-narrado.mp4](docs/video/sangueconecta-apresentacao-narrado.mp4)**
+- Sem narração, para narrar ao vivo: [docs/video/sangueconecta-apresentacao.mp4](docs/video/sangueconecta-apresentacao.mp4)
+
+O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
 
 ## Identidade visual
 
