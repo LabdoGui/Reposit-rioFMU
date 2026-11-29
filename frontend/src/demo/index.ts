@@ -14,12 +14,35 @@ import { discardState } from './core/state';
 const LATENCY_MS = 120;
 
 let installed = false;
+let ready: Promise<void> | null = null;
+
+/** Baixa e prepara o servidor uma vez só (no primeiro pedido à API ou com a página ociosa). */
+function bootServer(): Promise<void> {
+  ready ??= import('./server').then(({ startServer }) => startServer());
+  return ready;
+}
+
+/**
+ * Sem pedido à API logo de cara (ex.: tela de login), o servidor é preparado depois
+ * do carregamento, para não disputar a rede com os arquivos da primeira tela.
+ */
+function bootWhenIdle(): void {
+  const boot = () => void bootServer();
+  const later = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(boot, { timeout: 2000 });
+    } else {
+      setTimeout(boot, 200);
+    }
+  };
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later, { once: true });
+}
 
 export function installDemoServer(options: { latencyMs?: number } = {}): void {
   if (installed) return;
   installed = true;
-
-  const ready = import('./server').then(({ startServer }) => startServer());
+  bootWhenIdle();
 
   const latency = options.latencyMs ?? LATENCY_MS;
   const realFetch = window.fetch.bind(window);
@@ -37,8 +60,9 @@ export function installDemoServer(options: { latencyMs?: number } = {}): void {
         ...init,
       };
     }
+    const server = bootServer();
     if (latency > 0) await new Promise((resolve) => setTimeout(resolve, latency));
-    await ready;
+    await server;
     return handle(url, requestInit);
   };
 }
