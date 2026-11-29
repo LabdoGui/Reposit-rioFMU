@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CalendarX2 } from 'lucide-react';
-import type { AgendaItem } from '@pulso/contracts';
+import { ArrowRight, CalendarX2 } from 'lucide-react';
+import type { AgendaItem, AgendaResponse } from '@pulso/contracts';
 import {
   Alert,
   Button,
@@ -16,7 +16,7 @@ import { AgendaToolbar } from '@/features/staff/AgendaToolbar';
 import { useAgenda, useCheckIn, useNoShow, useUnits } from '@/features/staff/api';
 import { StatusCounts } from '@/features/staff/StatusCounts';
 import { useAgendaParams } from '@/features/staff/use-agenda-params';
-import { formatTime } from '@/lib/format';
+import { formatLongDate, formatTime } from '@/lib/format';
 import { useDocumentTitle } from '@/lib/use-document-title';
 
 /** Agenda do dia da unidade: check-in, falta e acesso ao atendimento. */
@@ -95,8 +95,19 @@ export function AgendaPage() {
                 <EmptyState
                   icon={CalendarX2}
                   title="Nenhum agendamento neste dia"
-                  description="Escolha outro dia ou outra unidade."
-                />
+                  description={
+                    agenda.data.nextDay
+                      ? `O próximo dia com agendamentos nesta unidade é ${nextDayLabel(agenda.data.nextDay)}.`
+                      : 'Não há agendamentos futuros nesta unidade. Escolha outro dia ou outra unidade.'
+                  }
+                >
+                  {agenda.data.nextDay && (
+                    <Button onClick={() => update({ date: agenda.data?.nextDay?.date })}>
+                      Ir para {formatLongDate(agenda.data.nextDay.date)}
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    </Button>
+                  )}
+                </EmptyState>
               ) : (
                 agenda.data && (
                   <div className="space-y-3">
@@ -109,6 +120,18 @@ export function AgendaPage() {
                       onNoShow={setNoShowTarget}
                       earlyCheckInAllowed={agenda.data.earlyCheckInAllowed}
                     />
+                    {agenda.data.nextDay && (
+                      <p className="text-sm text-ink-muted">
+                        Próximo dia com agendamentos: {nextDayLabel(agenda.data.nextDay)}.{' '}
+                        <button
+                          type="button"
+                          className="inline-flex min-h-11 items-center font-semibold text-petroleo-700 underline underline-offset-2"
+                          onClick={() => update({ date: agenda.data?.nextDay?.date })}
+                        >
+                          Ver esse dia
+                        </button>
+                      </p>
+                    )}
                   </div>
                 )
               )}
@@ -139,4 +162,9 @@ export function AgendaPage() {
       </Dialog>
     </>
   );
+}
+
+/** "terça-feira, 1 de dezembro (3 agendamentos)" */
+function nextDayLabel(next: NonNullable<AgendaResponse['nextDay']>): string {
+  return `${formatLongDate(next.date)} (${next.count} ${next.count === 1 ? 'agendamento' : 'agendamentos'})`;
 }
