@@ -2,74 +2,47 @@
  * Demonstração no navegador: instala um "servidor" em memória que responde às
  * rotas /api/v1 com os mesmos dados fictícios e as mesmas regras do back-end.
  * Nada sai do aparelho; os dados ficam guardados localmente e recomeçam a cada dia.
+ *
+ * Para a primeira tela aparecer logo, só a interceptação do fetch fica aqui: as
+ * rotas e regras (server.ts) chegam num arquivo à parte, e os dados fictícios são
+ * montados num worker. As requisições feitas antes disso esperam o servidor ficar pronto.
  */
-import { buildSeedDataset } from '@backend/libs/common/src/seed/dataset';
-import { flushEvents } from './core/events';
-import { handle, isApiUrl, setAfterRequest, setTokenResolver } from './core/http';
-import {
-  STATE_VERSION,
-  discardState,
-  flushPendingSave,
-  loadSaved,
-  scheduleSave,
-  setState,
-  type DemoState,
-  type SeedContext,
-} from './core/state';
-import { todayLocal } from './core/support';
-import { registerClinical, seedClinical } from './modules/clinical';
-import { registerEngagement, seedEngagement } from './modules/engagement';
-import { registerGateway } from './modules/gateway';
-import { registerIdentity, resolveAccessToken, seedIdentity } from './modules/identity';
-import { registerInventory, seedInventory } from './modules/inventory';
-import { registerNotification, seedNotification } from './modules/notification';
-import { registerScheduling, seedScheduling } from './modules/scheduling';
+import { handle, isApiUrl } from './core/http';
+import { discardState } from './core/state';
 
 /** Pequena espera em cada resposta, para a interface mostrar os estados de carregamento. */
 const LATENCY_MS = 120;
 
-export function createInitialState(today: string): DemoState {
-  const ctx: SeedContext = { dataset: buildSeedDataset(today), today };
-  return {
-    version: STATE_VERSION,
-    seededOn: today,
-    identity: seedIdentity(ctx),
-    scheduling: seedScheduling(ctx),
-    clinical: seedClinical(ctx),
-    inventory: seedInventory(ctx),
-    engagement: seedEngagement(ctx),
-    notification: seedNotification(ctx),
-    audit: [],
-  };
+let installed = false;
+let ready: Promise<void> | null = null;
+
+/** Baixa e prepara o servidor uma vez só (no primeiro pedido à API ou com a página ociosa). */
+function bootServer(): Promise<void> {
+  ready ??= import('./server').then(({ startServer }) => startServer());
+  return ready;
 }
 
-let installed = false;
+/**
+ * Sem pedido à API logo de cara (ex.: tela de login), o servidor é preparado depois
+ * do carregamento, para não disputar a rede com os arquivos da primeira tela.
+ */
+function bootWhenIdle(): void {
+  const boot = () => void bootServer();
+  const later = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(boot, { timeout: 2000 });
+    } else {
+      setTimeout(boot, 200);
+    }
+  };
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later, { once: true });
+}
 
 export function installDemoServer(options: { latencyMs?: number } = {}): void {
   if (installed) return;
   installed = true;
-
-  const today = todayLocal();
-  setState(loadSaved(today) ?? createInitialState(today));
-
-  registerIdentity();
-  registerScheduling();
-  registerClinical();
-  registerInventory();
-  registerEngagement();
-  registerNotification();
-  registerGateway();
-
-  setTokenResolver(resolveAccessToken);
-  setAfterRequest(() => {
-    flushEvents();
-    scheduleSave();
-  });
-  scheduleSave();
-  window.addEventListener('pagehide', flushPendingSave);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') flushPendingSave();
-  });
+  bootWhenIdle();
 
   const latency = options.latencyMs ?? LATENCY_MS;
   const realFetch = window.fetch.bind(window);
@@ -87,7 +60,9 @@ export function installDemoServer(options: { latencyMs?: number } = {}): void {
         ...init,
       };
     }
+    const server = bootServer();
     if (latency > 0) await new Promise((resolve) => setTimeout(resolve, latency));
+    await server;
     return handle(url, requestInit);
   };
 }

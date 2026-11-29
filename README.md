@@ -325,7 +325,7 @@ Por que 6 serviços e não 11, como os eventos fluem e as decisões tomadas: [do
 | Documentação | `@nestjs/swagger` (OpenAPI) em cada serviço, unificada no gateway |
 | PWA | Manifest e service worker próprio (`frontend/public/sw.js`), sem dependências |
 | Testes | Jest + ts-jest (unitários), jornada E2E dos 22 passos, matriz de autorização e teste de carga (scripts Node sem dependências), Playwright (jornada pela interface) |
-| Infraestrutura | Docker, Docker Compose, nginx 1.27, GitHub Actions, GitHub Codespaces e GitHub Pages (demonstração em arquivo único com `vite-plugin-singlefile`) |
+| Infraestrutura | Docker, Docker Compose, nginx 1.27, GitHub Actions, GitHub Codespaces e GitHub Pages (demonstração dividida em arquivos; versão em arquivo único com `vite-plugin-singlefile`) |
 
 ## Requisitos
 
@@ -345,15 +345,21 @@ O Codespace desliga sozinho depois de 30 minutos sem uso e o link para de abrir.
 
 ### Demonstração no navegador (sem servidor)
 
-Para mostrar o app num celular sem subir nada, existe uma demonstração em um **único arquivo HTML**: o mesmo front-end, com um servidor simulado dentro da própria página ([`frontend/src/demo`](frontend/src/demo)) que responde às rotas `/api/v1` com os mesmos dados fictícios do seed e as mesmas regras do back-end (pré-triagem, agenda, triagem, doação, pontos, conquistas, estoque, notificações, auditoria).
+Para mostrar o app num celular sem subir nada, existe uma demonstração que roda só no navegador: o mesmo front-end, com um servidor simulado dentro da própria página ([`frontend/src/demo`](frontend/src/demo)) que responde às rotas `/api/v1` com os mesmos dados fictícios do seed e as mesmas regras do back-end (pré-triagem, agenda, triagem, doação, pontos, conquistas, estoque, notificações, auditoria). Os dados fictícios são montados num worker, fora da thread principal, para não travar a página.
+
+Ela é construída de dois jeitos:
 
 ```bash
 npm ci
-npm run build:demo -w @pulso/frontend   # gera frontend/dist-demo/demo.html (~2,6 MB)
-npm run dev:demo -w @pulso/frontend     # ou: versão de desenvolvimento em /demo.html
+npm run build:demo:pages -w @pulso/frontend    # versão do GitHub Pages: frontend/dist-pages/ (demo.html + assets/)
+npm run preview:demo:pages -w @pulso/frontend  # serve a versão acima em http://localhost:4173/demo.html
+npm run build:demo -w @pulso/frontend          # arquivo único: frontend/dist-demo/demo.html (~3,6 MB, abre com dois cliques)
+npm run dev:demo -w @pulso/frontend            # ou: versão de desenvolvimento em /demo.html
 ```
 
-A versão publicada fica em <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (GitHub Pages, branch `gh-pages`, pasta `sangueconecta/`; o endereço antigo `/pulso/` redireciona para ele). A publicação é automática: a cada mudança no front-end que entra no `main`, o workflow [`demo-pages.yml`](.github/workflows/demo-pages.yml) constrói a demonstração e troca a pasta `sangueconecta/` do `gh-pages` (o `demo.html` como `index.html`, junto com `sw.js`, `manifest.webmanifest`, `favicon.svg`, `favicon.png` e `icons/`, que fazem a demonstração ser instalável: [Instalar como app](#instalar-como-app-pwa)). Em pull requests, o mesmo workflow guarda a demonstração construída como artefato (`demonstracao`), para quem revisa abrir antes do merge. O arquivo abre com dois cliques no navegador ou publicado em qualquer hospedagem estática; as rotas ficam depois do `#` (ex.: `demo.html#/admin`). As contas de demonstração são as mesmas. O que a pessoa faz fica só naquele aparelho (localStorage), recomeça a cada dia e pode ser apagado pelo botão **Recomeçar** do aviso. A jornada de 22 passos roda também na demonstração (`BASE_URL=http://localhost:4173/demo.html npm run e2e:ui`, com `npx vite preview --mode demo` em `frontend/`), e o CI a executa a cada push. O build normal do app (`npm run build`) não inclui nada da demonstração.
+A versão do Pages ([`vite.pages.config.ts`](frontend/vite.pages.config.ts)) é dividida em arquivos: a primeira tela baixa só o essencial (cerca de 300 KB), e PDF, planilhas, gráficos e as outras áreas chegam quando são abertos; as fontes vêm só com o alfabeto latino. O arquivo único leva tudo junto, por isso é mais pesado para abrir.
+
+A versão publicada fica em <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (GitHub Pages, branch `gh-pages`, pasta `sangueconecta/`; o endereço antigo `/pulso/` redireciona para ele). A publicação é automática: a cada mudança no front-end que entra no `main`, o workflow [`demo-pages.yml`](.github/workflows/demo-pages.yml) constrói a versão do Pages e troca a pasta `sangueconecta/` do `gh-pages` (o `demo.html` como `index.html`, junto com `assets/`, `sw.js`, `manifest.webmanifest`, `favicon.svg`, `favicon.png` e `icons/`, que fazem a demonstração ser instalável: [Instalar como app](#instalar-como-app-pwa)). Em pull requests, o mesmo workflow guarda a demonstração construída como artefato (`demonstracao`, a pasta publicada) e também o arquivo único (`demonstracao-arquivo-unico`), que abre com dois cliques no navegador, para quem revisa abrir antes do merge. As rotas ficam depois do `#` (ex.: `demo.html#/admin`). As contas de demonstração são as mesmas. O que a pessoa faz fica só naquele aparelho (localStorage), recomeça a cada dia e pode ser apagado pelo botão **Recomeçar** do aviso. A jornada de 22 passos roda também na demonstração (`BASE_URL=http://localhost:4173/demo.html npm run e2e:ui`, com `npm run preview:demo:pages -w @pulso/frontend`), e o CI a executa na versão do Pages a cada push. O build normal do app (`npm run build`) não inclui nada da demonstração.
 
 ### Instalar como app (PWA)
 

@@ -1,9 +1,11 @@
 name: Demonstração no GitHub Pages
 
-# Constrói a demonstração (arquivo único, sem servidor) e publica em
+# Constrói a demonstração (sem servidor) e publica em
 # https://labdogui.github.io/Reposit-rioFMU/sangueconecta/ a cada mudança que
-# entra no main. Em pull requests, só constrói e guarda o resultado como
-# artefato, para quem revisa poder abrir antes do merge.
+# entra no main. A versão publicada é dividida em arquivos (vite.pages.config.ts):
+# a primeira tela baixa só o essencial. Em pull requests, só constrói e guarda o
+# resultado como artefato, junto com a versão em arquivo único (abre com dois
+# cliques), para quem revisa poder abrir antes do merge.
 
 on:
   push:
@@ -51,17 +53,19 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Construir a demonstração (arquivo único)
-        run: npm run build:demo -w @pulso/frontend
+      - name: Construir a demonstração (arquivos separados, para o Pages)
+        run: npm run build:demo:pages -w @pulso/frontend
 
       - name: Montar a pasta publicada
-        # O demo.html vira index.html; o service worker, o manifest e os ícones
-        # (PWA) vão junto, para a demonstração ser instalável.
+        # O demo.html vira index.html; os arquivos de assets/ (JavaScript, CSS e
+        # fontes, com hash no nome), o service worker, o manifest e os ícones (PWA)
+        # vão junto, para a demonstração ser instalável.
         run: |
           mkdir site
-          cp frontend/dist-demo/demo.html site/index.html
-          cp frontend/dist-demo/sw.js frontend/dist-demo/manifest.webmanifest frontend/dist-demo/favicon.svg frontend/dist-demo/favicon.png site/
-          cp -r frontend/dist-demo/icons site/icons
+          cp frontend/dist-pages/demo.html site/index.html
+          cp -r frontend/dist-pages/assets site/assets
+          cp frontend/dist-pages/sw.js frontend/dist-pages/manifest.webmanifest frontend/dist-pages/favicon.svg frontend/dist-pages/favicon.png site/
+          cp -r frontend/dist-pages/icons site/icons
 
       - name: Conferir os arquivos de instalação (PWA)
         # O iPhone lê o ícone do HTML: os dois caminhos precisam estar lá, relativos à página.
@@ -71,11 +75,32 @@ jobs:
           test -s site/icons/apple-touch-icon.png
           test -s site/favicon.png
 
+      - name: Conferir os arquivos da página
+        # Caminhos relativos (a página fica numa subpasta) e cada arquivo citado existe.
+        run: |
+          grep -q 'src="./assets/' site/index.html
+          for file in $(grep -o '"\./assets/[^"]*"' site/index.html | tr -d '"'); do
+            test -s "site/$file" || { echo "Faltando: $file"; exit 1; }
+          done
+
       - name: Guardar a demonstração construída
         uses: actions/upload-artifact@v4
         with:
           name: demonstracao
           path: site
+          retention-days: 14
+
+      - name: Construir a demonstração em arquivo único (só em pull requests)
+        if: github.event_name == 'pull_request'
+        run: npx vite build --mode demo
+        working-directory: frontend
+
+      - name: Guardar a demonstração em arquivo único
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: demonstracao-arquivo-unico
+          path: frontend/dist-demo/demo.html
           retention-days: 14
 
       - name: Baixar o ramo gh-pages

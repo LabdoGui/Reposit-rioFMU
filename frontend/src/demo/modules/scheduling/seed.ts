@@ -2,9 +2,14 @@
  * Porte de seed/seed.service.ts: unidades, grade, campanhas, agendamentos e
  * vagas fictícios, com os mesmos IDs dos outros serviços (dataset compartilhado).
  */
+import { DateTime } from 'luxon';
 import { DEFAULT_TIMEZONE, type AppointmentStatus } from '@pulso/contracts';
 import { seedUuid } from '@backend/libs/common/src/seed/dataset';
-import { findSlotForStart } from '@backend/services/scheduling/src/domain/schedule';
+import {
+  slotsForDay,
+  type GeneratedSlot,
+  type RuleLike,
+} from '@backend/services/scheduling/src/domain/schedule';
 import type { SeedContext } from '../../core/state';
 import { nowIso } from '../../core/support';
 import type { SchedulingSlot, SchedulingState } from './model';
@@ -22,8 +27,34 @@ const FALLBACK_CAPACITY = 3;
 
 const iso = (value: string) => new Date(value).toISOString();
 
+/**
+ * Mesmo resultado de findSlotForStart, mas a grade de cada (unidade, dia) é gerada
+ * uma vez só: vários agendamentos fictícios caem no mesmo dia.
+ */
+function slotFinder(rulesOf: (unitId: string) => RuleLike[]) {
+  const days = new Map<string, GeneratedSlot[]>();
+  return (unitId: string, startsAt: Date): GeneratedSlot | null => {
+    const local = DateTime.fromJSDate(startsAt).setZone(DEFAULT_TIMEZONE);
+    if (!local.isValid) return null;
+    const day = local.toISODate()!;
+    const key = `${unitId}|${day}`;
+    let generated = days.get(key);
+    if (!generated) {
+      generated = slotsForDay(rulesOf(unitId), day, DEFAULT_TIMEZONE);
+      days.set(key, generated);
+    }
+    return generated.find((slot) => slot.startsAt.getTime() === startsAt.getTime()) ?? null;
+  };
+}
+
 export function seedScheduling({ dataset }: SeedContext): SchedulingState {
   const now = nowIso();
+
+  const findSlot = slotFinder((unitId) =>
+    dataset.scheduleRules
+      .filter((rule) => rule.unitId === unitId)
+      .map((rule) => ({ ...rule, active: true })),
+  );
 
   // Vagas agregadas por (unidade, início): toda reserva aponta para uma vaga.
   const slots = new Map<string, SchedulingSlot>();
@@ -31,11 +62,8 @@ export function seedScheduling({ dataset }: SeedContext): SchedulingState {
     const key = `${appointment.unitId}|${appointment.startsAt}`;
     let slot = slots.get(key);
     if (!slot) {
-      const rules = dataset.scheduleRules
-        .filter((rule) => rule.unitId === appointment.unitId)
-        .map((rule) => ({ ...rule, active: true }));
       const startsAt = new Date(appointment.startsAt);
-      const generated = findSlotForStart(rules, startsAt, DEFAULT_TIMEZONE);
+      const generated = findSlot(appointment.unitId, startsAt);
       slot = {
         id: seedUuid(`slot:${key}`),
         unitId: appointment.unitId,

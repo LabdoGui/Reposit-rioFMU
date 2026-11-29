@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type UserConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
 const fromHere = (relativePath: string) => fileURLToPath(new URL(relativePath, import.meta.url));
@@ -14,14 +14,29 @@ const apiProxy = {
   },
 };
 
+/** Fontes nunca viram data: URI (o CSP do nginx só aceita fontes de 'self'). */
+const keepFontsAsFiles = (filePath: string) => (/\.woff2?$/.test(filePath) ? false : undefined);
+
+export interface DemoBuildOptions {
+  /**
+   * true: tudo num único demo.html (abre com dois cliques, sem servidor).
+   * false: arquivos separados em dist-pages/ (versão publicada no GitHub Pages),
+   * para o navegador baixar só o que a tela aberta usa.
+   */
+  singleFile: boolean;
+}
+
 /**
- * `vite build --mode demo`: demonstração que roda só no navegador (servidor
- * simulado em src/demo), num único arquivo HTML em dist-demo/demo.html.
+ * Configuração do Vite. No modo `demo` a demonstração roda só no navegador
+ * (servidor simulado em src/demo): `vite build --mode demo` gera o arquivo único
+ * em dist-demo/demo.html, e vite.pages.config.ts gera a versão dividida.
  */
-export default defineConfig(({ mode }) => {
+export function createConfig(mode: string, { singleFile }: DemoBuildOptions): UserConfig {
   const demo = mode === 'demo';
   return {
-    plugins: [react(), tailwindcss(), ...(demo ? [viteSingleFile()] : [])],
+    plugins: [react(), tailwindcss(), ...(demo && singleFile ? [viteSingleFile()] : [])],
+    // Caminhos relativos à página: a demonstração é publicada numa subpasta do GitHub Pages.
+    base: demo && !singleFile ? './' : '/',
     resolve: {
       alias: [
         // Os contratos são importados direto do código-fonte TypeScript (sem build prévio).
@@ -37,15 +52,15 @@ export default defineConfig(({ mode }) => {
           : []),
       ],
     },
+    // O worker que monta os dados fictícios da demonstração é um módulo ES.
+    worker: { format: 'es' },
     build: demo
       ? {
-          outDir: 'dist-demo',
+          outDir: singleFile ? 'dist-demo' : 'dist-pages',
           rollupOptions: { input: fromHere('./demo.html') },
+          ...(singleFile ? {} : { assetsInlineLimit: keepFontsAsFiles }),
         }
-      : {
-          // Fontes nunca viram data: URI (o CSP do nginx só aceita fontes de 'self').
-          assetsInlineLimit: (filePath: string) => (/\.woff2?$/.test(filePath) ? false : undefined),
-        },
+      : { assetsInlineLimit: keepFontsAsFiles },
     server: {
       port: 5173,
       strictPort: true,
@@ -56,4 +71,6 @@ export default defineConfig(({ mode }) => {
       proxy: demo ? undefined : apiProxy,
     },
   };
-});
+}
+
+export default defineConfig(({ mode }) => createConfig(mode, { singleFile: true }));
