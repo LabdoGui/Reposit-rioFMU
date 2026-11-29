@@ -1,0 +1,1 @@
+const n="-03:00";function e(t){return`${t}:00${n}`}function i(t){const o=typeof t=="string"?new Date(t):t;return new Date(o.getTime()-3*36e5).toISOString().slice(0,16)}function c(t){return{start:`${t}T00:00:00${n}`,end:`${t}T23:59:59${n}`}}export{c as a,i,e as l};
