@@ -57,8 +57,8 @@ O documento consolidado do trabalho está em **[docs/Projeto_SangueConecta_Docum
 
 Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora, para abrir a apresentação. Ele mostra o problema, a solução, as áreas do doador, da equipe e da administração, a privacidade, a arquitetura e o ODS 3, e termina com a equipe em bonequinhos agradecendo pela colaboração.
 
-- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/)** (com narração; na mesma página há a versão sem narração, para narrar ao vivo: [abrir direto](https://labdogui.github.io/Reposit-rioFMU/video/?versao=sem-narracao))
-- Arquivos para baixar: [com narração](docs/video/sangueconecta-apresentacao-narrado.mp4) · [sem narração](docs/video/sangueconecta-apresentacao.mp4)
+- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/)** (com narração e legendas que podem ser ligadas no player; na mesma página há a versão sem narração, para narrar ao vivo: [abrir direto](https://labdogui.github.io/Reposit-rioFMU/video/?versao=sem-narracao))
+- Arquivos para baixar: [com narração](docs/video/sangueconecta-apresentacao-narrado.mp4) · [com narração e legendas na tela](docs/video/sangueconecta-apresentacao-legendado.mp4) (acessível a pessoas surdas) · [sem narração](docs/video/sangueconecta-apresentacao.mp4)
 
 O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
 

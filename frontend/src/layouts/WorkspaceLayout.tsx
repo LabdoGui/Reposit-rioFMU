@@ -39,14 +39,18 @@ export function WorkspaceLayout({
     <div className="min-h-dvh lg:flex">
       <SkipLink />
 
-      <div className="on-dark sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-petroleo-900 text-white lg:flex">
+      {/* A marca (link para o início da área) também é navegação: tudo dentro do <nav>. */}
+      <nav
+        aria-label={areaLabel}
+        className="on-dark sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-petroleo-900 text-white lg:flex"
+      >
         <div className="px-3">
           <SidebarBrand areaLabel={areaLabel} homePath={homePath} />
         </div>
-        <nav aria-label={areaLabel} className="flex-1 overflow-y-auto px-3 py-3">
+        <div className="flex-1 overflow-y-auto px-3 py-3">
           <SideNavList items={items} tone="dark" />
-        </nav>
-      </div>
+        </div>
+      </nav>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-line bg-surface px-4 sm:px-6 lg:px-8">

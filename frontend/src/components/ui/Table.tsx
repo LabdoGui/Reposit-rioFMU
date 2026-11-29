@@ -17,7 +17,11 @@ export function Table({
   return (
     // relative: rótulos só para leitor de tela (sr-only, posição absoluta) ficam presos à
     // rolagem horizontal em vez de alargar a página no celular.
+    // tabIndex + region: quem usa teclado também consegue rolar a tabela para os lados.
     <div
+      role="region"
+      aria-label={caption}
+      tabIndex={0}
       className={cn(
         'relative overflow-x-auto rounded-card border border-line bg-surface',
         className,

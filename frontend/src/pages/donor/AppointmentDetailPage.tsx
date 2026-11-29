@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarSearch, ClipboardList } from 'lucide-react';
+import { CalendarPlus, CalendarSearch, ClipboardList } from 'lucide-react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import {
   ACTIVE_APPOINTMENT_STATUSES,
@@ -7,7 +7,15 @@ import {
   type AppointmentStatus,
   type AppointmentView,
 } from '@pulso/contracts';
-import { Alert, ButtonLink, Card, EmptyState, PageHeader, QueryState } from '@/components/ui';
+import {
+  Alert,
+  Button,
+  ButtonLink,
+  Card,
+  EmptyState,
+  PageHeader,
+  QueryState,
+} from '@/components/ui';
 import {
   activeAppointment,
   useAppointment,
@@ -16,6 +24,7 @@ import {
 } from '@/features/donor/api';
 import { AppointmentDetailCard } from '@/features/donor/booking/AppointmentDetailCard';
 import { AppointmentStatusPanel } from '@/features/donor/booking/AppointmentStatusPanel';
+import { downloadAppointmentCalendar } from '@/features/donor/booking/calendar-file';
 import { CancelAppointmentDialog } from '@/features/donor/booking/CancelAppointmentDialog';
 import { LiveMessage } from '@/features/donor/booking/LiveMessage';
 import { PreparationGuidance } from '@/features/donor/booking/PreparationGuidance';
@@ -139,6 +148,26 @@ function AppointmentDetail({ appointment, isNew, rescheduled, onStale }: Appoint
           replacement={replacement}
           onCancel={() => setCancelOpen(true)}
         />
+        {isActive && appointment.status !== 'CHECKED_IN' && (
+          <Card className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex gap-3">
+              <CalendarPlus
+                aria-hidden="true"
+                className="mt-0.5 size-5 shrink-0 text-petroleo-700"
+              />
+              <div>
+                <h2 className="font-bold text-ink">Lembrete na sua agenda</h2>
+                <p className="text-sm text-ink-muted">
+                  Salve o horário na agenda do celular ou do computador, com avisos na tela na
+                  véspera e 2 horas antes.
+                </p>
+              </div>
+            </div>
+            <Button variant="outline" onClick={() => downloadAppointmentCalendar(appointment)}>
+              Adicionar à agenda
+            </Button>
+          </Card>
+        )}
         {isActive && appointment.status !== 'CHECKED_IN' && (
           <PreparationGuidance phone={appointment.unit.phone} />
         )}
