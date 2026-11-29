@@ -1,0 +1,12 @@
+[36mvite v7.3.7 [32mbuilding client environment for demo...[36m[39m
+transforming...
+[32m✓[39m 2993 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: demo-B3vdUInZ.js
+[plugin vite:singlefile] Inlining: style-nM_YtLGU.css
+computing gzip size...
+[2mdist-demo/[22m[32mseed.worker-R95YMRou.js  [39m[1m[2m  107.84 kB[22m[1m[22m
+[2mdist-demo/[22m[32mdemo.html                [39m[1m[2m3,658.25 kB[22m[1m[22m[2m │ gzip: 1,256.28 kB[22m
+[32m✓ built in 9.65s[39m

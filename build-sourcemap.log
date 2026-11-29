@@ -1,0 +1,137 @@
+[36mvite v7.3.7 [32mbuilding client environment for demo...[36m[39m
+transforming...
+[32m✓[39m 2993 modules transformed.
+[33m
+[1m(!)[22m outDir [37m[2m/tmp/sm[22m[33m is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+[39m
+rendering chunks...
+computing gzip size...
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32mplus-jakarta-sans-cyrillic-ext-wght-normal-lLTsRRxN.woff2  [39m[1m[2m  1.72 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32mplus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2    [39m[1m[2m  8.35 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[32mdemo.html                                                         [39m[1m[2m  8.90 kB[22m[1m[22m[2m │ gzip:   6.44 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32minter-vietnamese-wght-normal-CBcvBZtf.woff2                [39m[1m[2m 10.25 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32minter-greek-ext-wght-normal-DlzME5K_.woff2                 [39m[1m[2m 11.23 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32minter-cyrillic-wght-normal-DqGufNeO.woff2                  [39m[1m[2m 18.75 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32minter-greek-wght-normal-CkhJZR-_.woff2                     [39m[1m[2m 19.00 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32mplus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2     [39m[1m[2m 21.73 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32minter-cyrillic-ext-wght-normal-BOeWTOD4.woff2              [39m[1m[2m 25.96 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32mplus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2         [39m[1m[2m 27.35 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32minter-latin-wght-normal-Dx4kXJAl.woff2                     [39m[1m[2m 48.26 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32minter-latin-ext-wght-normal-DO1Apj_S.woff2                 [39m[1m[2m 85.07 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[32mseed.worker-R95YMRou.js                                    [39m[1m[2m107.89 kB[22m[1m[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[35mdemo-krGS3n6E.css                                          [39m[1m[2m 54.03 kB[22m[1m[22m[2m │ gzip:  10.75 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mcheck-DnAgy7Ky.js                                          [39m[1m[2m  0.17 kB[22m[1m[22m[2m │ gzip:   0.17 kB[22m[2m │ map:     0.82 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mchevron-right-CAHcXSpm.js                                  [39m[1m[2m  0.18 kB[22m[1m[22m[2m │ gzip:   0.18 kB[22m[2m │ map:     0.88 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mplus-BqI_iUDe.js                                           [39m[1m[2m  0.20 kB[22m[1m[22m[2m │ gzip:   0.19 kB[22m[2m │ map:     0.91 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mclinical-BiSaX-w8.js                                       [39m[1m[2m  0.20 kB[22m[1m[22m[2m │ gzip:   0.19 kB[22m[2m │ map:     7.08 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mclock-cx_rEpWf.js                                          [39m[1m[2m  0.21 kB[22m[1m[22m[2m │ gzip:   0.20 kB[22m[2m │ map:     0.96 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36marrow-left-eI7dbcGq.js                                     [39m[1m[2m  0.21 kB[22m[1m[22m[2m │ gzip:   0.20 kB[22m[2m │ map:     0.96 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36msearch-DPcuL9AA.js                                         [39m[1m[2m  0.22 kB[22m[1m[22m[2m │ gzip:   0.20 kB[22m[2m │ map:     0.98 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mlock-BxCG8P-6.js                                           [39m[1m[2m  0.25 kB[22m[1m[22m[2m │ gzip:   0.23 kB[22m[2m │ map:     1.03 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36muse-debounced-value-BtY4roCB.js                            [39m[1m[2m  0.25 kB[22m[1m[22m[2m │ gzip:   0.22 kB[22m[2m │ map:     0.97 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mcircle-x-Q1KTKXb2.js                                       [39m[1m[2m  0.25 kB[22m[1m[22m[2m │ gzip:   0.21 kB[22m[2m │ map:     1.07 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mapi-form-oys_argU.js                                       [39m[1m[2m  0.26 kB[22m[1m[22m[2m │ gzip:   0.23 kB[22m[2m │ map:     1.28 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mdownload-cjXCZ34m.js                                       [39m[1m[2m  0.28 kB[22m[1m[22m[2m │ gzip:   0.23 kB[22m[2m │ map:     1.08 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mFilterBar-Do4iy7Va.js                                      [39m[1m[2m  0.30 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m[2m │ map:     0.82 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mmap-pin-DtJIXarh.js                                        [39m[1m[2m  0.30 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m[2m │ map:     1.10 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mdatetime-local-CCZv62C2.js                                 [39m[1m[2m  0.32 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m[2m │ map:     1.67 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mOutcomeBadge-Cp9Gk_Iw.js                                   [39m[1m[2m  0.33 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m[2m │ map:     1.06 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mLiveMessage-CAtbcdvd.js                                    [39m[1m[2m  0.34 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m[2m │ map:     1.33 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mshield-check-JvL1-ykU.js                                   [39m[1m[2m  0.37 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m[2m │ map:     1.16 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mtrash-2-BCgWmdyD.js                                        [39m[1m[2m  0.37 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m[2m │ map:     1.29 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mfile-text-BtOIbAsP.js                                      [39m[1m[2m  0.38 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m[2m │ map:     1.31 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mgraduation-cap-DsTvZ7Xj.js                                 [39m[1m[2m  0.38 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m[2m │ map:     1.25 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mcalendar-x-2-DA2cjLxf.js                                   [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m[2m │ map:     1.41 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mcalendar-clock-CJtq-O6-.js                                 [39m[1m[2m  0.43 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m[2m │ map:     1.48 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mfile-spreadsheet-CVA2B2aw.js                               [39m[1m[2m  0.43 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m[2m │ map:     1.46 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mcalendar-search-BQUAgNBo.js                                [39m[1m[2m  0.44 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m[2m │ map:     1.49 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mTextField-i8_zYzKr.js                                      [39m[1m[2m  0.45 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m[2m │ map:     1.59 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36munits-BVBcr4fc.js                                          [39m[1m[2m  0.46 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m[2m │ map:     1.65 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mFormErrorAlert--1M87j08.js                                 [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m[2m │ map:     1.43 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mTextAreaField-N0RZgs_2.js                                  [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m[2m │ map:     1.71 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mcsv-BNfZBdvJ.js                                            [39m[1m[2m  0.54 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m[2m │ map:     2.32 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mUnavailableAlert-Co81Tkzu.js                               [39m[1m[2m  0.55 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m[2m │ map:     1.39 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAuthCard-DjOfuhhq.js                                       [39m[1m[2m  0.55 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m[2m │ map:     1.45 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mSegmentedControl-BdS_vI1R.js                               [39m[1m[2m  0.57 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m[2m │ map:     1.72 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mQueryState-r1hgqpVH.js                                     [39m[1m[2m  0.58 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m[2m │ map:     2.12 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mSelectField-D_2lnBv5.js                                    [39m[1m[2m  0.61 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m[2m │ map:     2.30 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mresult-presentation-BgYq95bE.js                            [39m[1m[2m  0.65 kB[22m[1m[22m[2m │ gzip:   0.45 kB[22m[2m │ map:     2.82 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mPageHeader-B-ODBIso.js                                     [39m[1m[2m  0.68 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m[2m │ map:     1.78 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mPagination-DSImAGCq.js                                     [39m[1m[2m  0.70 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m[2m │ map:     2.21 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mStatCard-PyP-3JcS.js                                       [39m[1m[2m  0.77 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m[2m │ map:     1.95 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mProblemAlert-QFFMinrk.js                                   [39m[1m[2m  0.80 kB[22m[1m[22m[2m │ gzip:   0.49 kB[22m[2m │ map:     2.91 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mapi-17Ts5KjH.js                                            [39m[1m[2m  0.86 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m[2m │ map:     3.57 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mCheckboxField-CZXlovDU.js                                  [39m[1m[2m  0.95 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m[2m │ map:     2.87 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mField-BAwp53rI.js                                          [39m[1m[2m  1.00 kB[22m[1m[22m[2m │ gzip:   0.58 kB[22m[2m │ map:     2.99 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mTable-70wM6a0p.js                                          [39m[1m[2m  1.00 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m[2m │ map:     3.02 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAppointmentStatusBadge-CrytCrwa.js                         [39m[1m[2m  1.10 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m[2m │ map:     4.34 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mEligibilityNote-Cs8mLYa6.js                                [39m[1m[2m  1.22 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m[2m │ map:     3.14 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mTabs-jXH2qSQx.js                                           [39m[1m[2m  1.23 kB[22m[1m[22m[2m │ gzip:   0.71 kB[22m[2m │ map:     4.40 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mDialog-9HVi6mlZ.js                                         [39m[1m[2m  1.27 kB[22m[1m[22m[2m │ gzip:   0.70 kB[22m[2m │ map:     3.57 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36moutcome-BnsanPKa.js                                        [39m[1m[2m  1.40 kB[22m[1m[22m[2m │ gzip:   0.76 kB[22m[2m │ map:     5.98 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mPasswordField-CjHkJN5o.js                                  [39m[1m[2m  1.53 kB[22m[1m[22m[2m │ gzip:   0.82 kB[22m[2m │ map:     5.22 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAppointmentSummary-B3f-OdQM.js                             [39m[1m[2m  1.54 kB[22m[1m[22m[2m │ gzip:   0.75 kB[22m[2m │ map:     5.52 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAccountPage-GmbNsRur.js                                    [39m[1m[2m  1.72 kB[22m[1m[22m[2m │ gzip:   0.78 kB[22m[2m │ map:     3.47 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mapi-XgH6dT9z.js                                            [39m[1m[2m  2.14 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m[2m │ map:     8.50 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mPasswordForm-C04Dm-nW.js                                   [39m[1m[2m  2.27 kB[22m[1m[22m[2m │ gzip:   1.09 kB[22m[2m │ map:     5.69 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mUnitsPage-D6-de5YN.js                                      [39m[1m[2m  2.32 kB[22m[1m[22m[2m │ gzip:   1.18 kB[22m[2m │ map:     4.89 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mEligibilityCard-Csk5ETcd.js                                [39m[1m[2m  2.37 kB[22m[1m[22m[2m │ gzip:   1.16 kB[22m[2m │ map:     5.33 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mDocumentsPage-79s9YPSA.js                                  [39m[1m[2m  2.50 kB[22m[1m[22m[2m │ gzip:   1.24 kB[22m[2m │ map:     6.82 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mapi-sgQL0UB5.js                                            [39m[1m[2m  2.59 kB[22m[1m[22m[2m │ gzip:   0.80 kB[22m[2m │ map:     9.81 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mStatsFilterBar-xlkAZjAm.js                                 [39m[1m[2m  2.82 kB[22m[1m[22m[2m │ gzip:   1.34 kB[22m[2m │ map:    10.61 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mUnitDialog-Kpta_uyp.js                                     [39m[1m[2m  2.85 kB[22m[1m[22m[2m │ gzip:   1.34 kB[22m[2m │ map:     8.14 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mNotificationsPage-CVKWQ21p.js                              [39m[1m[2m  3.00 kB[22m[1m[22m[2m │ gzip:   1.53 kB[22m[2m │ map:     9.65 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mLoginPage-BJKpQbzJ.js                                      [39m[1m[2m  3.06 kB[22m[1m[22m[2m │ gzip:   1.51 kB[22m[2m │ map:     7.78 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mDonationsPage-B3UlvCFf.js                                  [39m[1m[2m  3.48 kB[22m[1m[22m[2m │ gzip:   1.49 kB[22m[2m │ map:     8.25 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mapi-DRumR3db.js                                            [39m[1m[2m  3.74 kB[22m[1m[22m[2m │ gzip:   1.16 kB[22m[2m │ map:    14.03 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mDonorsPage-CRve7PnC.js                                     [39m[1m[2m  3.78 kB[22m[1m[22m[2m │ gzip:   1.79 kB[22m[2m │ map:    11.16 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mapi-BjD4bRFq.js                                            [39m[1m[2m  3.98 kB[22m[1m[22m[2m │ gzip:   1.66 kB[22m[2m │ map:    15.01 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAppointmentsPage-BUMkHU3Q.js                               [39m[1m[2m  4.24 kB[22m[1m[22m[2m │ gzip:   1.88 kB[22m[2m │ map:    12.50 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mRegisterPage-Blbz7RIp.js                                   [39m[1m[2m  4.25 kB[22m[1m[22m[2m │ gzip:   2.06 kB[22m[2m │ map:    10.97 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mProfilePage-Bq0eAIDX.js                                    [39m[1m[2m  4.44 kB[22m[1m[22m[2m │ gzip:   2.02 kB[22m[2m │ map:    10.58 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mCampaignsPage-CJoDsYio.js                                  [39m[1m[2m  4.69 kB[22m[1m[22m[2m │ gzip:   2.05 kB[22m[2m │ map:    13.28 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mPrivacyPage-CQ3DRX8k.js                                    [39m[1m[2m  5.00 kB[22m[1m[22m[2m │ gzip:   2.21 kB[22m[2m │ map:     8.75 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mVerifyDocumentPage-DCi06wt_.js                             [39m[1m[2m  5.07 kB[22m[1m[22m[2m │ gzip:   2.20 kB[22m[2m │ map:    14.00 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAgendaPage-By_9B7vm.js                                     [39m[1m[2m  5.08 kB[22m[1m[22m[2m │ gzip:   2.31 kB[22m[2m │ map:    16.22 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mVerificationCode-BK_jyHGF.js                               [39m[1m[2m  5.17 kB[22m[1m[22m[2m │ gzip:   2.26 kB[22m[2m │ map:    18.07 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mDashboardPage-wr8wx3Ad.js                                  [39m[1m[2m  5.36 kB[22m[1m[22m[2m │ gzip:   2.49 kB[22m[2m │ map:    17.10 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAuditPage-tQrFcDlE.js                                      [39m[1m[2m  5.77 kB[22m[1m[22m[2m │ gzip:   2.37 kB[22m[2m │ map:    13.67 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAttendanceDetailPage-66eFp6hF.js                           [39m[1m[2m  5.81 kB[22m[1m[22m[2m │ gzip:   2.43 kB[22m[2m │ map:    18.44 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mStatusPage-CEw9Lmpu.js                                     [39m[1m[2m  5.91 kB[22m[1m[22m[2m │ gzip:   2.50 kB[22m[2m │ map:    20.99 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mStaffPage-CKJrzY4P.js                                      [39m[1m[2m  6.09 kB[22m[1m[22m[2m │ gzip:   2.58 kB[22m[2m │ map:    18.43 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mHoursPage-CgxYvMcb.js                                      [39m[1m[2m  6.93 kB[22m[1m[22m[2m │ gzip:   2.85 kB[22m[2m │ map:    19.38 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mReportsPage-BM8lmA8U.js                                    [39m[1m[2m  6.93 kB[22m[1m[22m[2m │ gzip:   2.71 kB[22m[2m │ map:    19.00 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mPrivacyCenterPage-Btjow0JF.js                              [39m[1m[2m  6.94 kB[22m[1m[22m[2m │ gzip:   2.60 kB[22m[2m │ map:    18.15 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mThankYouPage-Cla0YDFS.js                                   [39m[1m[2m  7.27 kB[22m[1m[22m[2m │ gzip:   2.82 kB[22m[2m │ map:    20.24 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mstock-workbook-grNZTM3a.js                                 [39m[1m[2m  7.38 kB[22m[1m[22m[2m │ gzip:   3.19 kB[22m[2m │ map:    26.42 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mUnitDetailPage-D7Xmhlwh.js                                 [39m[1m[2m  8.86 kB[22m[1m[22m[2m │ gzip:   3.15 kB[22m[2m │ map:    24.85 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36minitial-state-D3nrye_0.js                                  [39m[1m[2m  9.63 kB[22m[1m[22m[2m │ gzip:   3.83 kB[22m[2m │ map:    31.29 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mDonorHomePage-DmSnrTAc.js                                  [39m[1m[2m 10.52 kB[22m[1m[22m[2m │ gzip:   3.58 kB[22m[2m │ map:    29.69 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAppointmentDetailPage-DMb6V_BY.js                          [39m[1m[2m 10.89 kB[22m[1m[22m[2m │ gzip:   3.88 kB[22m[2m │ map:    30.71 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mGamificationPage-BUPqnsMF.js                               [39m[1m[2m 11.17 kB[22m[1m[22m[2m │ gzip:   3.71 kB[22m[2m │ map:    34.71 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mreports-workbook-7-buR85T.js                               [39m[1m[2m 11.71 kB[22m[1m[22m[2m │ gzip:   4.70 kB[22m[2m │ map:    42.56 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAchievementsPage-C8zRZt2n.js                               [39m[1m[2m 12.19 kB[22m[1m[22m[2m │ gzip:   4.04 kB[22m[2m │ map:    32.73 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mPreScreeningPage-IwSkuYl9.js                               [39m[1m[2m 12.59 kB[22m[1m[22m[2m │ gzip:   4.90 kB[22m[2m │ map:    43.53 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mSettingsPage-Cw7Bi7-H.js                                   [39m[1m[2m 12.61 kB[22m[1m[22m[2m │ gzip:   4.43 kB[22m[2m │ map:    39.13 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mAttendancePage-DtXsLjuO.js                                 [39m[1m[2m 13.69 kB[22m[1m[22m[2m │ gzip:   4.75 kB[22m[2m │ map:    39.93 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mworkbook-CTuqrg5o.js                                       [39m[1m[2m 15.07 kB[22m[1m[22m[2m │ gzip:   5.99 kB[22m[2m │ map:    60.27 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mStockPage-CHwWyHsE.js                                      [39m[1m[2m 15.24 kB[22m[1m[22m[2m │ gzip:   5.77 kB[22m[2m │ map:    49.29 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mBookingPage-BQFfq5VG.js                                    [39m[1m[2m 16.77 kB[22m[1m[22m[2m │ gzip:   5.82 kB[22m[2m │ map:    56.02 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mbrowser-B8TCtS7V.js                                        [39m[1m[2m 25.82 kB[22m[1m[22m[2m │ gzip:  10.17 kB[22m[2m │ map:   124.03 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mpurify.es-18JuyMri.js                                      [39m[1m[2m 30.17 kB[22m[1m[22m[2m │ gzip:  11.55 kB[22m[2m │ map:   137.01 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mindex.esm-DP96ATIz.js                                      [39m[1m[2m 37.38 kB[22m[1m[22m[2m │ gzip:  13.32 kB[22m[2m │ map:   222.87 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mtypes-BUfqBWuI.js                                          [39m[1m[2m 56.47 kB[22m[1m[22m[2m │ gzip:  13.32 kB[22m[2m │ map:   232.52 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mindex.es-DmnxvipD.js                                       [39m[1m[2m159.02 kB[22m[1m[22m[2m │ gzip:  53.10 kB[22m[2m │ map:   652.33 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mhtml2canvas.esm-DXEQVQnt.js                                [39m[1m[2m201.09 kB[22m[1m[22m[2m │ gzip:  47.47 kB[22m[2m │ map:   602.77 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mserver-Dp_UhmFa.js                                         [39m[1m[2m225.01 kB[22m[1m[22m[2m │ gzip:  71.89 kB[22m[2m │ map: 1,008.13 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mjspdf.es.min-DPIg4J9E.js                                   [39m[1m[2m385.32 kB[22m[1m[22m[2m │ gzip: 125.82 kB[22m[2m │ map: 1,296.19 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mTimeSeriesChart-Ch-Vnq_4.js                                [39m[1m[2m396.03 kB[22m[1m[22m[2m │ gzip: 109.47 kB[22m[2m │ map: 1,729.72 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mdemo-DzjXd9-g.js                                           [39m[1m[2m448.16 kB[22m[1m[22m[2m │ gzip: 145.73 kB[22m[2m │ map: 2,151.83 kB[22m
+[2m../../../../../../tmp/sm/[22m[2massets/[22m[36mexceljs.min-CqZQvzO-.js                                    [39m[1m[33m937.03 kB[39m[22m[2m │ gzip: 270.79 kB[22m[2m │ map: 2,084.89 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 10.48s[39m

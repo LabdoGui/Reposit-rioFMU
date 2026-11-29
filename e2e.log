@@ -1,0 +1,30 @@
+
+> pulso@0.1.0 e2e:ui
+> node scripts/e2e-ui.mjs
+
+Jornada E2E pelo navegador em http://localhost:4173/demo.html
+
+  ✔  1. cadastrar um doador — e2e.ui.1795996107399@exemplo.test
+  ✔  2. fazer login — /app
+  ✔  3. responder a pré-triagem — resultado informativo favorável, compartilhado com a equipe
+  ✔  4. escolher uma unidade — SangueConecta Unidade Centro
+  ✔  5. escolher a data — Segunda-feira, 30 de novembro
+  ✔  6. escolher o horário — 08:00, 3 vagas
+  ✔  7. confirmar o agendamento — código AG-RTED9P
+  ✔  8. entrar como enfermeiro — enfermeiro@demo.com
+  ✔  9. visualizar o agendamento na agenda da unidade — Teste Navegador Hdjj em 2026-11-30
+  ✔ 10. realizar a triagem — check-in, pré-triagem compartilhada à vista e resultado apto
+  ✔ 11. registrar a doação — atendimento finalizado
+  ✔ 12. entrar novamente como doador — e2e.ui.1795996107399@exemplo.test
+  ✔ 13. visualizar a doação no histórico — doação DO-YGC4QQ, 450 mL
+  ✔ 14. receber pontos — 100 pontos, nível Doador
+  ✔ 15. desbloquear conquista — Primeira Doação
+  ✔ 16. gerar documento — PDF aberto; código PUL-24AH8-RSR46 verificado sem expor o nome
+  ✔ 17. entrar como administrador — admin@demo.com
+  ✔ 18. visualizar o dashboard — indicadores do período
+  ✔ 19. visualizar o estoque — níveis por tipo sanguíneo; planilha sangueconecta-banco-de-sangue-2026-11-29.xlsx (163 KB)
+  ✔ 20. adicionar e remover estoque — O−: 45 → 50 → 48
+  ✔ 21. visualizar os gráficos — 5 gráficos no dashboard; relatório sangueconecta-relatorio-2026-10-31_a_2026-11-29.xlsx (310 KB)
+  ✔ 22. visualizar o histórico — movimentações do estoque e trilha de auditoria
+
+22/22 passos concluídos pelo navegador, sem erros no console (http://localhost:4173/demo.html).
