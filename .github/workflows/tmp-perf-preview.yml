@@ -40,6 +40,8 @@ jobs:
           (cd frontend && npx vite build --mode demo) > /tmp/out/build-single.log 2>&1 || status=fail
           echo "$status" > /tmp/out/status.txt
           if [ -d frontend/dist-pages ]; then cp -r frontend/dist-pages /tmp/out/site; fi
+          (cd frontend && npx vite build --mode demo --config vite.pages.config.ts --sourcemap --outDir /tmp/sm) > /tmp/out/build-sourcemap.log 2>&1 || true
+          mkdir -p /tmp/out/maps && cp /tmp/sm/assets/demo-*.js.map /tmp/sm/assets/server-*.js.map /tmp/out/maps/ 2>/dev/null || true
           ls -la frontend/dist-demo > /tmp/out/dist-demo.txt 2>&1 || true
 
       - name: Jornada E2E na versão do Pages
