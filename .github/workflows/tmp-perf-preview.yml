@@ -43,6 +43,7 @@ jobs:
           (cd frontend && npx vite build --mode demo --config vite.pages.config.ts --sourcemap --outDir /tmp/sm) > /tmp/out/build-sourcemap.log 2>&1 || true
           mkdir -p /tmp/out/maps && cp /tmp/sm/assets/demo-*.js.map /tmp/sm/assets/server-*.js.map /tmp/out/maps/ 2>/dev/null || true
           ls -la frontend/dist-demo > /tmp/out/dist-demo.txt 2>&1 || true
+          cp frontend/dist-demo/demo.html /tmp/out/arquivo-unico.html 2>/dev/null || true
 
       - name: Jornada E2E na versão do Pages
         run: |
