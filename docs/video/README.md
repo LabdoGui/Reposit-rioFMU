@@ -5,6 +5,8 @@
 - [`sangueconecta-apresentacao-narrado.mp4`](sangueconecta-apresentacao-narrado.mp4): com narração (voz do ElevenLabs) e trilha sonora;
 - [`sangueconecta-apresentacao.mp4`](sangueconecta-apresentacao.mp4): só com a trilha, para quem apresenta narrar ao vivo.
 
+**Para assistir sem baixar:** <https://labdogui.github.io/Reposit-rioFMU/video/>. O GitHub não toca vídeos guardados no repositório (só oferece o download), então os dois vídeos também são publicados no GitHub Pages, numa página com player e a escolha entre as duas versões. A página é o arquivo [`assistir.html`](assistir.html); o workflow `demo-pages.yml` publica a página, os vídeos, a capa e o `poster.jpg` (quadro do vídeo que aparece antes do play) a cada mudança neles que entra no main.
+
 Vídeo animado que apresenta o projeto: o problema, a solução, os três perfis (doador, equipe e administração), as telas reais do app, o reconhecimento dos doadores, a privacidade (LGPD), o app instalável (PWA), a arquitetura e o ODS 3.
 
 No final, a equipe aparece como seis bonequinhos com o nome de cada um e a altura proporcional. Eles entram andando, a gota 3D da logo cai no meio deles, todos comemoram e agradecem pela colaboração, com o link do [repositório no GitHub](https://github.com/LabdoGui/Reposit-rioFMU) e um QR code. O vídeo fecha com uma "foto da equipe" em polaroide.

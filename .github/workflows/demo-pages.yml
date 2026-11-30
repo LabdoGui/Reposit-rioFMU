@@ -2,7 +2,9 @@ name: Demonstração no GitHub Pages
 
 # Constrói a demonstração (sem servidor) e publica em
 # https://labdogui.github.io/Reposit-rioFMU/sangueconecta/ a cada mudança que
-# entra no main. A versão publicada é dividida em arquivos (vite.pages.config.ts):
+# entra no main. Publica também a página do vídeo de apresentação em
+# https://labdogui.github.io/Reposit-rioFMU/video/ (o GitHub não toca vídeos
+# guardados no repositório, só oferece o download; a capa do README aponta para lá). A versão publicada é dividida em arquivos (vite.pages.config.ts):
 # a primeira tela baixa só o essencial. Em pull requests, só constrói e guarda o
 # resultado como artefato, junto com a versão em arquivo único (abre com dois
 # cliques), para quem revisa poder abrir antes do merge.
@@ -15,6 +17,10 @@ on:
       - 'backend/libs/contracts/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'docs/video/assistir.html'
+      - 'docs/video/capa.jpg'
+      - 'docs/video/poster.jpg'
+      - 'docs/video/*.mp4'
       - '.github/workflows/demo-pages.yml'
   pull_request:
     paths:
@@ -22,6 +28,10 @@ on:
       - 'backend/libs/contracts/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'docs/video/assistir.html'
+      - 'docs/video/capa.jpg'
+      - 'docs/video/poster.jpg'
+      - 'docs/video/*.mp4'
       - '.github/workflows/demo-pages.yml'
   workflow_dispatch:
 
@@ -83,6 +93,17 @@ jobs:
             test -s "site/$file" || { echo "Faltando: $file"; exit 1; }
           done
 
+      - name: Montar a página do vídeo
+        # A página vira index.html; os dois vídeos, a capa e o poster ficam ao lado dela.
+        run: |
+          mkdir site-video
+          cp docs/video/assistir.html site-video/index.html
+          cp docs/video/capa.jpg docs/video/poster.jpg site-video/
+          cp docs/video/sangueconecta-apresentacao-narrado.mp4 docs/video/sangueconecta-apresentacao.mp4 site-video/
+          for file in $(grep -o '\(src\|href\|poster\|data-src\)="[^":#?]*\.\(mp4\|jpg\)"' site-video/index.html | cut -d'"' -f2 | sort -u); do
+            test -s "site-video/$file" || { echo "Faltando: $file"; exit 1; }
+          done
+
       - name: Guardar a demonstração construída
         uses: actions/upload-artifact@v4
         with:
@@ -110,14 +131,15 @@ jobs:
           ref: gh-pages
           path: pages
 
-      - name: Publicar em gh-pages/sangueconecta
+      - name: Publicar em gh-pages/sangueconecta e gh-pages/video
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        # Só a pasta sangueconecta é trocada; o resto do gh-pages fica como está.
+        # Só as pastas sangueconecta e video são trocadas; o resto do gh-pages fica como está.
         run: |
-          rm -rf pages/sangueconecta
+          rm -rf pages/sangueconecta pages/video
           cp -r site pages/sangueconecta
+          cp -r site-video pages/video
           cd pages
-          git add -A sangueconecta
+          git add -A sangueconecta video
           if git diff --cached --quiet; then
             echo "A demonstração publicada já está atualizada."
             exit 0
