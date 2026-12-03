@@ -69,12 +69,13 @@ jobs:
       - name: Montar a pasta publicada
         # O demo.html vira index.html; os arquivos de assets/ (JavaScript, CSS e
         # fontes, com hash no nome), o service worker, o manifest e os ícones (PWA)
-        # vão junto, para a demonstração ser instalável.
+        # vão junto, para a demonstração ser instalável. O precache.json lista todos os
+        # arquivos: o service worker guarda tudo e a demonstração funciona sem internet.
         run: |
           mkdir site
           cp frontend/dist-pages/demo.html site/index.html
           cp -r frontend/dist-pages/assets site/assets
-          cp frontend/dist-pages/sw.js frontend/dist-pages/manifest.webmanifest frontend/dist-pages/favicon.svg frontend/dist-pages/favicon.png site/
+          cp frontend/dist-pages/sw.js frontend/dist-pages/manifest.webmanifest frontend/dist-pages/favicon.svg frontend/dist-pages/favicon.png frontend/dist-pages/precache.json site/
           cp -r frontend/dist-pages/icons site/icons
 
       - name: Conferir os arquivos de instalação (PWA)
@@ -84,6 +85,7 @@ jobs:
           grep -q 'href="icons/apple-touch-icon.png"' site/index.html
           test -s site/icons/apple-touch-icon.png
           test -s site/favicon.png
+          test -s site/precache.json
 
       - name: Conferir os arquivos da página
         # Caminhos relativos (a página fica numa subpasta) e cada arquivo citado existe.
@@ -94,13 +96,14 @@ jobs:
           done
 
       - name: Montar a página do vídeo
-        # A página vira index.html; os dois vídeos, a capa e o poster ficam ao lado dela.
+        # A página vira index.html; os dois vídeos, a capa, o poster e as legendas (WebVTT)
+        # ficam ao lado dela.
         run: |
           mkdir site-video
           cp docs/video/assistir.html site-video/index.html
-          cp docs/video/capa.jpg docs/video/poster.jpg site-video/
+          cp docs/video/capa.jpg docs/video/poster.jpg docs/video/legendas.vtt site-video/
           cp docs/video/sangueconecta-apresentacao-narrado.mp4 docs/video/sangueconecta-apresentacao.mp4 site-video/
-          for file in $(grep -o '\(src\|href\|poster\|data-src\)="[^":#?]*\.\(mp4\|jpg\)"' site-video/index.html | cut -d'"' -f2 | sort -u); do
+          for file in $(grep -o '\(src\|href\|poster\|data-src\)="[^":#?]*\.\(mp4\|jpg\|vtt\)"' site-video/index.html | cut -d'"' -f2 | sort -u); do
             test -s "site-video/$file" || { echo "Faltando: $file"; exit 1; }
           done
 

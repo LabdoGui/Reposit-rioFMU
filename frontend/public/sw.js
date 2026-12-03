@@ -17,8 +17,11 @@ const SHELL_CACHE = `${CACHE_PREFIX}casco-v1`;
 const FILES_CACHE = `${CACHE_PREFIX}arquivos-v1`;
 const CURRENT_CACHES = new Set([SHELL_CACHE, FILES_CACHE]);
 
-/** Arquivos com hash de versões antigas saem do aparelho a partir deste limite. */
-const MAX_FILES = 150;
+/**
+ * Arquivos com hash de versões antigas saem do aparelho a partir deste limite (a demonstração
+ * publicada tem cerca de 120 arquivos, e cabe inteira com folga).
+ */
+const MAX_FILES = 300;
 /** Rede lenta: depois deste tempo, abre a versão guardada (e atualiza em segundo plano). */
 const NAVIGATION_TIMEOUT_MS = 3500;
 
@@ -85,6 +88,24 @@ async function precache() {
     // Sem rede agora: o casco é guardado na próxima página aberta.
   }
   await saveAll(staticFiles);
+  await saveAll(await listedAssets());
+  await trim(await caches.open(FILES_CACHE));
+}
+
+/**
+ * Demonstração publicada (build "pages"): cada tela é um arquivo carregado sob demanda, e o
+ * precache.json lista todos. Guardar todos faz a demonstração funcionar inteira sem internet.
+ * O app servido pelo nginx não tem a lista e segue só com o casco.
+ */
+async function listedAssets() {
+  try {
+    const response = await fetch(new URL('precache.json', scope).href, { cache: 'no-cache' });
+    if (!response.ok) return [];
+    const files = await response.json();
+    return Array.isArray(files) ? files.map((file) => new URL(file, scope).href) : [];
+  } catch {
+    return [];
+  }
 }
 
 /** Endereços de assets/ citados no HTML (scripts, estilos e pré-carregamentos). */
