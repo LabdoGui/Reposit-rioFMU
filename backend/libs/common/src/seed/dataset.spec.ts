@@ -1,4 +1,4 @@
-import { ACTIVE_APPOINTMENT_STATUSES, BLOOD_TYPES } from '@pulso/contracts';
+import { ACTIVE_APPOINTMENT_STATUSES, BLOOD_TYPES, stockStatusFor } from '@pulso/contracts';
 import { buildSeedDataset, SEED_IDS, seedUuid } from './dataset';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -63,6 +63,16 @@ describe('buildSeedDataset', () => {
       expect(moves[moves.length - 1].balanceAfter).toBe(item.quantity);
     }
     expect(dataset.stock.map((s) => s.bloodType).sort()).toEqual([...BLOOD_TYPES].sort());
+  });
+
+  it('mostra O− e AB− críticos em qualquer data (o seed muda com o dia)', () => {
+    for (const day of ['2026-12-03', '2026-12-08', '2027-03-15']) {
+      const critical = buildSeedDataset(day)
+        .stock.filter((s) => stockStatusFor(s.quantity, s.minimum, s.ideal) === 'CRITICAL')
+        .map((s) => s.bloodType)
+        .sort();
+      expect(critical).toEqual(['AB_NEG', 'O_NEG']);
+    }
   });
 
   it('tem atendimentos para a agenda de hoje na unidade do enfermeiro de demonstração', () => {
