@@ -2,8 +2,10 @@
 
 **Arquivos** (2min37s · 1920×1080 · 30 fps):
 
+- [`sangueconecta-apresentacao-legendado.mp4`](sangueconecta-apresentacao-legendado.mp4): com narração **e legendas na tela**, para quem é surdo ou tem deficiência auditiva (e para salas barulhentas);
 - [`sangueconecta-apresentacao-narrado.mp4`](sangueconecta-apresentacao-narrado.mp4): com narração (voz do ElevenLabs) e trilha sonora;
-- [`sangueconecta-apresentacao.mp4`](sangueconecta-apresentacao.mp4): só com a trilha, para quem apresenta narrar ao vivo.
+- [`sangueconecta-apresentacao.mp4`](sangueconecta-apresentacao.mp4): só com a trilha, para quem apresenta narrar ao vivo;
+- [`legendas.srt`](legendas.srt) e [`legendas.vtt`](legendas.vtt): as legendas separadas, para ligar e desligar no VLC, no PowerPoint, no YouTube ou numa página web.
 
 **Para assistir sem baixar:** <https://labdogui.github.io/Reposit-rioFMU/video/>. O GitHub não toca vídeos guardados no repositório (só oferece o download), então os dois vídeos também são publicados no GitHub Pages, numa página com player e a escolha entre as duas versões. A página é o arquivo [`assistir.html`](assistir.html); o workflow `demo-pages.yml` publica a página, os vídeos, a capa e o `poster.jpg` (quadro do vídeo que aparece antes do play) a cada mudança neles que entra no main.
 
@@ -18,6 +20,8 @@ As telas que aparecem no vídeo são capturas da própria demonstração do Sang
 Cada fala abaixo cabe no tempo da sua cena. A versão pronta para colar numa ferramenta de voz sintética (com o segundo exato de cada fala) está em [`narracao-elevenlabs.txt`](narracao-elevenlabs.txt).
 
 A versão narrada usa a gravação `assets/narracao-elevenlabs.mp3`, feita no ElevenLabs com essas 19 falas. O script `tools/narrar.py` corta cada fala da gravação, coloca no segundo da cena e abaixa a música enquanto a voz fala. A gravação também leu os horários em voz alta; esses trechos ficam de fora. Para trocar a voz, gere uma gravação nova, ajuste a tabela `CORTES` no script e rode `python3 docs/video/tools/narrar.py`.
+
+As legendas seguem o mesmo roteiro e os mesmos tempos (no máximo 2 linhas de 42 caracteres, com números escritos como "2023" e "1,6%"). Elas são geradas por `python3 docs/video/tools/legendas.py`, que também grava a versão com legenda embutida.
 
 | Tempo | Fala |
 |---|---|

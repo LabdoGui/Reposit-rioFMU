@@ -57,8 +57,8 @@ O documento consolidado do trabalho está em **[docs/Projeto_SangueConecta_Docum
 
 Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora, para abrir a apresentação. Ele mostra o problema, a solução, as áreas do doador, da equipe e da administração, a privacidade, a arquitetura e o ODS 3, e termina com a equipe em bonequinhos agradecendo pela colaboração.
 
-- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/)** (com narração; na mesma página há a versão sem narração, para narrar ao vivo: [abrir direto](https://labdogui.github.io/Reposit-rioFMU/video/?versao=sem-narracao))
-- Arquivos para baixar: [com narração](docs/video/sangueconecta-apresentacao-narrado.mp4) · [sem narração](docs/video/sangueconecta-apresentacao.mp4)
+- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/)** (com narração e legendas que podem ser ligadas no player; na mesma página há a versão sem narração, para narrar ao vivo: [abrir direto](https://labdogui.github.io/Reposit-rioFMU/video/?versao=sem-narracao))
+- Arquivos para baixar: [com narração](docs/video/sangueconecta-apresentacao-narrado.mp4) · [com narração e legendas na tela](docs/video/sangueconecta-apresentacao-legendado.mp4) (acessível a pessoas surdas) · [sem narração](docs/video/sangueconecta-apresentacao.mp4)
 
 O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
 
@@ -78,7 +78,8 @@ No **Checkpoint 1** (19 a 23/10/2026) apresentamos a proposta: o problema, a sol
 | 05/11 | Planilhas Excel nos Relatórios e no Banco de Sangue |
 | 09/11 | App instalável no celular e no computador (PWA) e documentação alinhada ao código |
 | 12 e 13/11 | Página inicial com a gota 3D que segue o mouse, ícone do app em 3D e publicação automática da demonstração |
-| 19 a 29/11 | [Vídeo de apresentação](#vídeo-de-apresentação) animado, com narração e a equipe no final |
+| 19 a 30/11 | [Vídeo de apresentação](#vídeo-de-apresentação) animado, com narração, a equipe no final e uma página para assistir no navegador |
+| 29/11 a 03/12 | Demonstração mais rápida (Lighthouse de 66 para até 100 no computador e de 31 para cerca de 95 no celular) e [acessibilidade](#acessibilidade) para pessoas surdas: botão de Libras (VLibras), legendas no vídeo e lembrete do agendamento na agenda do celular; atalho para o próximo dia com agendamentos na agenda da equipe |
 
 **O que mudou em relação à proposta:**
 
@@ -178,6 +179,7 @@ O guia completo, com escala tipográfica, componentes e identidade de cada tela,
 - [Contas de demonstração](#contas-de-demonstração)
 - [APIs](#apis)
 - [Estrutura do projeto](#estrutura-do-projeto)
+- [Acessibilidade](#acessibilidade)
 - [LGPD e dados fictícios](#lgpd-e-dados-fictícios)
 - [Documentação do projeto](#documentação-do-projeto)
 
@@ -359,7 +361,7 @@ npm run dev:demo -w @pulso/frontend            # ou: versão de desenvolvimento 
 
 A versão do Pages ([`vite.pages.config.ts`](frontend/vite.pages.config.ts)) é dividida em arquivos: a primeira tela baixa só o essencial (cerca de 300 KB), e PDF, planilhas, gráficos e as outras áreas chegam quando são abertos; as fontes vêm só com o alfabeto latino. O arquivo único leva tudo junto, por isso é mais pesado para abrir.
 
-A versão publicada fica em <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (GitHub Pages, branch `gh-pages`, pasta `sangueconecta/`; o endereço antigo `/pulso/` redireciona para ele). A publicação é automática: a cada mudança no front-end que entra no `main`, o workflow [`demo-pages.yml`](.github/workflows/demo-pages.yml) constrói a versão do Pages e troca a pasta `sangueconecta/` do `gh-pages` (o `demo.html` como `index.html`, junto com `assets/`, `sw.js`, `manifest.webmanifest`, `favicon.svg`, `favicon.png` e `icons/`, que fazem a demonstração ser instalável: [Instalar como app](#instalar-como-app-pwa)). Em pull requests, o mesmo workflow guarda a demonstração construída como artefato (`demonstracao`, a pasta publicada) e também o arquivo único (`demonstracao-arquivo-unico`), que abre com dois cliques no navegador, para quem revisa abrir antes do merge. As rotas ficam depois do `#` (ex.: `demo.html#/admin`). As contas de demonstração são as mesmas. O que a pessoa faz fica só naquele aparelho (localStorage), recomeça a cada dia e pode ser apagado pelo botão **Recomeçar** do aviso. A jornada de 22 passos roda também na demonstração (`BASE_URL=http://localhost:4173/demo.html npm run e2e:ui`, com `npm run preview:demo:pages -w @pulso/frontend`), e o CI a executa na versão do Pages a cada push. O build normal do app (`npm run build`) não inclui nada da demonstração.
+A versão publicada fica em <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (GitHub Pages, branch `gh-pages`, pasta `sangueconecta/`; o endereço antigo `/pulso/` redireciona para ele). A publicação é automática: a cada mudança no front-end que entra no `main`, o workflow [`demo-pages.yml`](.github/workflows/demo-pages.yml) constrói a versão do Pages e troca a pasta `sangueconecta/` do `gh-pages` (o `demo.html` como `index.html`, junto com `assets/`, `sw.js`, `manifest.webmanifest`, `favicon.svg`, `favicon.png`, `icons/` e `precache.json`, que fazem a demonstração ser instalável e funcionar inteira sem internet depois da primeira visita: [Instalar como app](#instalar-como-app-pwa)). Em pull requests, o mesmo workflow guarda a demonstração construída como artefato (`demonstracao`, a pasta publicada) e também o arquivo único (`demonstracao-arquivo-unico`), que abre com dois cliques no navegador, para quem revisa abrir antes do merge. As rotas ficam depois do `#` (ex.: `demo.html#/admin`). Na versão publicada, o endereço sem `#` também funciona (`…/sangueconecta/admin`): o [`404.html`](frontend/pages/404.html) da raiz do GitHub Pages leva para a mesma rota com `#`. As contas de demonstração são as mesmas. O que a pessoa faz fica só naquele aparelho (localStorage), recomeça a cada dia e pode ser apagado pelo botão **Recomeçar** do aviso. A jornada de 22 passos roda também na demonstração (`BASE_URL=http://localhost:4173/demo.html npm run e2e:ui`, com `npm run preview:demo:pages -w @pulso/frontend`), e o CI a executa na versão do Pages a cada push. O build normal do app (`npm run build`) não inclui nada da demonstração.
 
 ### Instalar como app (PWA)
 
@@ -594,6 +596,15 @@ O desenho completo da API está em [docs/09](docs/09-api.md) e [docs/16, item 4]
 ├─ docker-compose.yml
 └─ package.json              npm workspaces
 ```
+
+## Acessibilidade
+
+- **Teclado e leitor de tela:** foco sempre visível, link para pular ao conteúdo, rótulos em todos os campos, anúncio de troca de página e tabelas largas que rolam pelo teclado. O axe-core não aponta violações nas telas principais, e o Lighthouse dá 100 em acessibilidade.
+- **Pessoas surdas ou com deficiência auditiva:**
+  - **Libras:** um botão na lateral de todas as telas abre o VLibras, tradutor do governo federal. Ele só é carregado se a pessoa ativar (como explica a página [Privacidade](https://labdogui.github.io/Reposit-rioFMU/sangueconecta/#/privacidade) do app), e a CSP do nginx libera só os endereços dele.
+  - **Lembretes visuais:** "Adicionar à agenda" no agendamento gera um arquivo de calendário com avisos na tela na véspera e 2 horas antes, sem depender de ligação.
+  - **Vídeo de apresentação:** tem versão com legendas embutidas e legendas separadas (`.srt` e `.vtt`), em [docs/video](docs/video/README.md).
+- **Cor nunca sozinha:** situação do estoque e dos agendamentos sempre com ícone e texto.
 
 ## LGPD e dados fictícios
 

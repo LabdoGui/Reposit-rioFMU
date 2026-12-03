@@ -742,8 +742,15 @@ export function buildSeedDataset(today: string = todayLocal()): SeedDataset {
       if (recent && falling.has(target.bloodType)) outQty += random.int(0, Math.ceil(base / 2));
       daily.push({ day, inQty, outQty });
     }
-    const net = daily.reduce((sum, d) => sum + d.inQty - d.outQty, 0);
-    let balance = Math.max(target.minimum, target.quantity - net);
+    // De trás para a frente, a partir do saldo de hoje: o estoque termina exatamente no alvo
+    // em qualquer data (é o alvo que define quais tipos aparecem críticos na demonstração)
+    // e nenhum dia fica com saldo negativo, porque a entrada do dia nunca passa do que cabe.
+    let balance = target.quantity;
+    for (let index = daily.length - 1; index >= 0; index--) {
+      const entry = daily[index];
+      entry.inQty = Math.min(entry.inQty, balance + entry.outQty);
+      balance += entry.outQty - entry.inQty;
+    }
     daily.forEach(({ day, inQty, outQty }, index) => {
       const add = (type: MovementType, quantity: number, reason: MovementReason, hour: number) => {
         if (quantity <= 0) return;

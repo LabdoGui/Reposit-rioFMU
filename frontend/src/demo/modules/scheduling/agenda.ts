@@ -3,6 +3,7 @@
  * (agenda/agenda.controller.ts, agenda.service.ts e admin/admin-appointments.*).
  */
 import {
+  ACTIVE_APPOINTMENT_STATUSES,
   APPOINTMENT_STATUSES,
   hasPermission,
   type AdminAppointmentItem,
@@ -104,7 +105,31 @@ function agenda(request: AuthedRequest): AgendaResponse {
     ),
     counts,
     earlyCheckInAllowed: DEMO_EARLY_CHECK_IN,
+    nextDay: nextDayWithAppointments(unit.id, end, unit.timezone),
   };
+}
+
+/** Primeiro dia depois de `after` com agendamentos ativos na unidade, e quantos são. */
+function nextDayWithAppointments(
+  unitId: string,
+  after: Date,
+  timezone: string,
+): AgendaResponse['nextDay'] {
+  const upcoming = state().appointments.filter(
+    (appointment) =>
+      appointment.unitId === unitId &&
+      ACTIVE_APPOINTMENT_STATUSES.includes(appointment.status) &&
+      Date.parse(appointment.startsAt) > after.getTime(),
+  );
+  if (upcoming.length === 0) return null;
+  const first = upcoming.reduce((a, b) =>
+    Date.parse(b.startsAt) < Date.parse(a.startsAt) ? b : a,
+  );
+  const date = toLocalDate(first.startsAt, timezone);
+  const count = upcoming.filter(
+    (appointment) => toLocalDate(appointment.startsAt, timezone) === date,
+  ).length;
+  return { date, count };
 }
 
 function staffView(request: AuthedRequest): StaffAppointmentView {

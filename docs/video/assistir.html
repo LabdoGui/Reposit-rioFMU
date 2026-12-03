@@ -90,7 +90,7 @@
 
   <main>
     <h1>Vídeo de apresentação</h1>
-    <p class="apoio">2min37s, com as telas reais do app (dados fictícios): o problema, a solução, a privacidade, a arquitetura e o ODS 3.</p>
+    <p class="apoio">2min37s, com as telas reais do app (dados fictícios): o problema, a solução, a privacidade, a arquitetura e o ODS 3. Tem legendas em português: ligue pelo botão de legendas (CC) do player.</p>
 
     <div class="versoes" role="group" aria-label="Versão do vídeo">
       <button type="button" aria-pressed="true" data-versao="com-narracao" data-src="sangueconecta-apresentacao-narrado.mp4">Com narração</button>
@@ -100,6 +100,7 @@
     <div class="quadro">
       <video id="video" controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080"
              src="sangueconecta-apresentacao-narrado.mp4">
+        <track kind="captions" src="legendas.vtt" srclang="pt-BR" label="Português">
         Seu navegador não conseguiu tocar o vídeo.
         <a href="sangueconecta-apresentacao-narrado.mp4" download>Baixe o arquivo MP4</a>.
       </video>

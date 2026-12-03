@@ -140,6 +140,11 @@ export interface AgendaResponse {
   counts: Record<AppointmentStatus, number>;
   /** Modo de demonstração: check-in de agendamentos de dias futuros permitido. */
   earlyCheckInAllowed: boolean;
+  /**
+   * Próximo dia (depois de `date`) com agendamentos ativos na unidade e quantos são, para a
+   * equipe ir direto a ele sem avançar dia por dia. `null` quando não há nenhum.
+   */
+  nextDay: { date: string; count: number } | null;
 }
 
 /** Agendamento visto pela equipe (detalhe do atendimento), com o resumo do doador. */

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#A3123A" />
+    <meta name="robots" content="noindex" />
+    <title>SangueConecta</title>
+    <!--
+      Página 404 do GitHub Pages (raiz do ramo gh-pages, publicada pelo workflow demo-pages.yml).
+      Na demonstração as rotas ficam depois do #, mas quem digita o endereço "normal"
+      (…/sangueconecta/admin, …/Reposit-rioFMU/entrar) cai aqui: a página leva para a mesma
+      rota com # (…/sangueconecta/#/admin), mantendo a busca (?…) e o que já vinha depois do #.
+      Rotas que não existem no app mostram a página "não encontrada" do próprio app.
+    -->
+    <script>
+      (function () {
+        var site = '/Reposit-rioFMU/';
+        var app = site + 'sangueconecta/';
+        var path = location.pathname;
+        // Página do vídeo (…/video/qualquer-coisa): volta para ela.
+        if (path.indexOf(site + 'video/') === 0) {
+          location.replace(site + 'video/' + location.search);
+          return;
+        }
+        // Endereços antigos (/pulso/…) e sem a pasta do app (/Reposit-rioFMU/admin) também valem.
+        var prefixes = [app, site + 'pulso/', site];
+        for (var i = 0; i < prefixes.length; i++) {
+          if (path.indexOf(prefixes[i]) === 0) {
+            var route = path.slice(prefixes[i].length).replace(/\/+$/, '');
+            var hash = location.hash ? location.hash.replace(/^#\/?/, '') : '';
+            location.replace(app + location.search + '#/' + (route || hash));
+            return;
+          }
+        }
+      })();
+    </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #faf8f6;
+        color: #1f2328;
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        text-align: center;
+        padding: 16px;
+      }
+      a {
+        color: #a3123a;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Página não encontrada. <a href="/Reposit-rioFMU/sangueconecta/">Abrir o SangueConecta</a></p>
+  </body>
+</html>

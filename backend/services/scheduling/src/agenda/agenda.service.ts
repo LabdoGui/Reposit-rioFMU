@@ -9,6 +9,7 @@ import {
   toLocalDate,
 } from '@pulso/common';
 import {
+  ACTIVE_APPOINTMENT_STATUSES,
   hasPermission,
   type AgendaResponse,
   type AuthUser,
@@ -64,7 +65,29 @@ export class AgendaService {
       ),
       counts,
       earlyCheckInAllowed: this.config.DEMO_EARLY_CHECK_IN,
+      nextDay: await this.nextDayWithAppointments(unit.id, end, unit.timezone),
     };
+  }
+
+  /** Primeiro dia depois de `after` com agendamentos ativos na unidade, e quantos são. */
+  private async nextDayWithAppointments(
+    unitId: string,
+    after: Date,
+    timezone: string,
+  ): Promise<AgendaResponse['nextDay']> {
+    const status = { in: [...ACTIVE_APPOINTMENT_STATUSES] };
+    const first = await this.prisma.appointment.findFirst({
+      where: { unitId, status, startsAt: { gt: after } },
+      orderBy: { startsAt: 'asc' },
+      select: { startsAt: true },
+    });
+    if (!first) return null;
+    const date = toLocalDate(first.startsAt, timezone);
+    const { start, end } = localDayRange(date, date, timezone);
+    const count = await this.prisma.appointment.count({
+      where: { unitId, status, startsAt: { gte: start, lte: end } },
+    });
+    return { date, count };
   }
 
   async staffView(user: AuthUser, id: string, requestId?: string): Promise<StaffAppointmentView> {
