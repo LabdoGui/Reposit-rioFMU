@@ -11,6 +11,12 @@
 
 **Experimente no celular ou no computador, sem instalar nada:** <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (demonstração no navegador com dados fictícios; contas na seção [Contas de demonstração](#contas-de-demonstração), senha `Pulso@2026`).
 
+<p align="center">
+  <a href="https://labdogui.github.io/Reposit-rioFMU/video/"><img src="docs/video/capa.jpg" alt="Capa do vídeo de apresentação: a equipe do SangueConecta em bonequinhos, ao redor da gota da logo, agradecendo pela colaboração. Clique para assistir" width="720"></a>
+  <br>
+  <sub><b>Vídeo de apresentação</b> (2min37s, com narração): clique na imagem para assistir no navegador, sem baixar</sub>
+</p>
+
 O **SangueConecta** é uma plataforma web responsiva (PWA) de apoio à doação de sangue. Ela acompanha a jornada de quem doa (descoberta, cadastro, pré-triagem informativa, agendamento, lembretes, atendimento, pós-doação e incentivo à recorrência) e oferece à equipe de coleta e à gestão ferramentas para organizar a agenda, registrar o atendimento e acompanhar o estoque de sangue.
 
 Projeto **acadêmico**, desenvolvido com **dados fictícios**. Não substitui o sistema de um hemocentro nem decide quem pode doar.
@@ -46,6 +52,44 @@ O documento consolidado do trabalho está em **[docs/Projeto_SangueConecta_Docum
 - proposta de solução: funcionalidades, tecnologias, microsserviços e cuidados de implementação;
 - identidade visual (logotipo, cores, tipografia e diretrizes de uso);
 - pitch, diferenciais, conclusão e referências.
+
+### Vídeo de apresentação
+
+Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora, para abrir a apresentação. Ele mostra o problema, a solução, as áreas do doador, da equipe e da administração, a privacidade, a arquitetura e o ODS 3, e termina com a equipe em bonequinhos agradecendo pela colaboração.
+
+- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/)** (com narração; na mesma página há a versão sem narração, para narrar ao vivo: [abrir direto](https://labdogui.github.io/Reposit-rioFMU/video/?versao=sem-narracao))
+- Arquivos para baixar: [com narração](docs/video/sangueconecta-apresentacao-narrado.mp4) · [sem narração](docs/video/sangueconecta-apresentacao.mp4)
+
+O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
+
+## Evolução do projeto (Checkpoint 2)
+
+No **Checkpoint 1** (19 a 23/10/2026) apresentamos a proposta: o problema, a solução, a arquitetura e o plano. Para o **Checkpoint 2**, o SangueConecta virou um sistema funcionando, com demonstração pública, app instalável e vídeo de apresentação.
+
+| Quando (2026) | O que aconteceu |
+|---|---|
+| 16/10 | Proposta técnica e acadêmica ([documentos 01 a 15](#documentação-do-projeto)) |
+| 16 a 19/10 | As [14 fases](#status-do-desenvolvimento) implementadas: 6 microsserviços e gateway em NestJS, front-end em React, login, mensageria e as áreas do doador, da equipe e da administração, com testes de ponta a ponta |
+| 19 a 23/10 | **Checkpoint 1** |
+| 19/10 | O projeto abre no GitHub Codespaces, sem instalar nada |
+| 22 a 24/10 | [Demonstração](https://labdogui.github.io/Reposit-rioFMU/sangueconecta/) que roda só no navegador, com link público |
+| 24/10 | Nova marca: o app, que se chamava "Pulso", passa a ser o **SangueConecta**, com logo e slogan |
+| 31/10 | README com o projeto, o documento consolidado, as premiações e as APIs |
+| 05/11 | Planilhas Excel nos Relatórios e no Banco de Sangue |
+| 09/11 | App instalável no celular e no computador (PWA) e documentação alinhada ao código |
+| 12 e 13/11 | Página inicial com a gota 3D que segue o mouse, ícone do app em 3D e publicação automática da demonstração |
+| 19 a 29/11 | [Vídeo de apresentação](#vídeo-de-apresentação) animado, com narração e a equipe no final |
+
+**O que mudou em relação à proposta:**
+
+- Back-end em **Node.js + NestJS + Prisma**, no lugar de Spring Boot. A arquitetura de 6 microsserviços com API Gateway continua a mesma.
+- **4 perfis fixos** (doador, colaborador, enfermeiro e administrador), no lugar de 6.
+- **Estoque central único** no MVP, sem estoque separado por unidade.
+- Pontos por **comparecimento**, configurável para "por doação".
+- Avisos na **central de notificações** do app (o sino). O envio de e-mail ficou para depois.
+- O nome mudou de "Pulso" para **SangueConecta**.
+
+**Em números:** 6 microsserviços e 1 API Gateway, 14 fases entregues, cada uma com critério de pronto, os 22 passos da jornada testados de ponta a ponta (pela API e pelas telas) e mais de 50 mil linhas de TypeScript.
 
 ## Identidade visual
 
@@ -118,6 +162,7 @@ O guia completo, com escala tipográfica, componentes e identidade de cada tela,
 
 - [Integrantes do grupo](#integrantes-do-grupo)
 - [Sobre o projeto](#sobre-o-projeto)
+- [Evolução do projeto (Checkpoint 2)](#evolução-do-projeto-checkpoint-2)
 - [Identidade visual](#identidade-visual)
 - [Objetivo](#objetivo)
 - [ODS 3 — Saúde e Bem-Estar](#ods-3--saúde-e-bem-estar)
@@ -280,7 +325,7 @@ Por que 6 serviços e não 11, como os eventos fluem e as decisões tomadas: [do
 | Documentação | `@nestjs/swagger` (OpenAPI) em cada serviço, unificada no gateway |
 | PWA | Manifest e service worker próprio (`frontend/public/sw.js`), sem dependências |
 | Testes | Jest + ts-jest (unitários), jornada E2E dos 22 passos, matriz de autorização e teste de carga (scripts Node sem dependências), Playwright (jornada pela interface) |
-| Infraestrutura | Docker, Docker Compose, nginx 1.27, GitHub Actions, GitHub Codespaces e GitHub Pages (demonstração em arquivo único com `vite-plugin-singlefile`) |
+| Infraestrutura | Docker, Docker Compose, nginx 1.27, GitHub Actions, GitHub Codespaces e GitHub Pages (demonstração dividida em arquivos; versão em arquivo único com `vite-plugin-singlefile`) |
 
 ## Requisitos
 
@@ -300,15 +345,21 @@ O Codespace desliga sozinho depois de 30 minutos sem uso e o link para de abrir.
 
 ### Demonstração no navegador (sem servidor)
 
-Para mostrar o app num celular sem subir nada, existe uma demonstração em um **único arquivo HTML**: o mesmo front-end, com um servidor simulado dentro da própria página ([`frontend/src/demo`](frontend/src/demo)) que responde às rotas `/api/v1` com os mesmos dados fictícios do seed e as mesmas regras do back-end (pré-triagem, agenda, triagem, doação, pontos, conquistas, estoque, notificações, auditoria).
+Para mostrar o app num celular sem subir nada, existe uma demonstração que roda só no navegador: o mesmo front-end, com um servidor simulado dentro da própria página ([`frontend/src/demo`](frontend/src/demo)) que responde às rotas `/api/v1` com os mesmos dados fictícios do seed e as mesmas regras do back-end (pré-triagem, agenda, triagem, doação, pontos, conquistas, estoque, notificações, auditoria). Os dados fictícios são montados num worker, fora da thread principal, para não travar a página.
+
+Ela é construída de dois jeitos:
 
 ```bash
 npm ci
-npm run build:demo -w @pulso/frontend   # gera frontend/dist-demo/demo.html (~2,6 MB)
-npm run dev:demo -w @pulso/frontend     # ou: versão de desenvolvimento em /demo.html
+npm run build:demo:pages -w @pulso/frontend    # versão do GitHub Pages: frontend/dist-pages/ (demo.html + assets/)
+npm run preview:demo:pages -w @pulso/frontend  # serve a versão acima em http://localhost:4173/demo.html
+npm run build:demo -w @pulso/frontend          # arquivo único: frontend/dist-demo/demo.html (~3,6 MB, abre com dois cliques)
+npm run dev:demo -w @pulso/frontend            # ou: versão de desenvolvimento em /demo.html
 ```
 
-A versão publicada fica em <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (GitHub Pages, branch `gh-pages`, pasta `sangueconecta/`; o endereço antigo `/pulso/` redireciona para ele). A publicação é automática: a cada mudança no front-end que entra no `main`, o workflow [`demo-pages.yml`](.github/workflows/demo-pages.yml) constrói a demonstração e troca a pasta `sangueconecta/` do `gh-pages` (o `demo.html` como `index.html`, junto com `sw.js`, `manifest.webmanifest`, `favicon.svg`, `favicon.png` e `icons/`, que fazem a demonstração ser instalável: [Instalar como app](#instalar-como-app-pwa)). Em pull requests, o mesmo workflow guarda a demonstração construída como artefato (`demonstracao`), para quem revisa abrir antes do merge. O arquivo abre com dois cliques no navegador ou publicado em qualquer hospedagem estática; as rotas ficam depois do `#` (ex.: `demo.html#/admin`). As contas de demonstração são as mesmas. O que a pessoa faz fica só naquele aparelho (localStorage), recomeça a cada dia e pode ser apagado pelo botão **Recomeçar** do aviso. A jornada de 22 passos roda também na demonstração (`BASE_URL=http://localhost:4173/demo.html npm run e2e:ui`, com `npx vite preview --mode demo` em `frontend/`), e o CI a executa a cada push. O build normal do app (`npm run build`) não inclui nada da demonstração.
+A versão do Pages ([`vite.pages.config.ts`](frontend/vite.pages.config.ts)) é dividida em arquivos: a primeira tela baixa só o essencial (cerca de 300 KB), e PDF, planilhas, gráficos e as outras áreas chegam quando são abertos; as fontes vêm só com o alfabeto latino. O arquivo único leva tudo junto, por isso é mais pesado para abrir.
+
+A versão publicada fica em <https://labdogui.github.io/Reposit-rioFMU/sangueconecta/> (GitHub Pages, branch `gh-pages`, pasta `sangueconecta/`; o endereço antigo `/pulso/` redireciona para ele). A publicação é automática: a cada mudança no front-end que entra no `main`, o workflow [`demo-pages.yml`](.github/workflows/demo-pages.yml) constrói a versão do Pages e troca a pasta `sangueconecta/` do `gh-pages` (o `demo.html` como `index.html`, junto com `assets/`, `sw.js`, `manifest.webmanifest`, `favicon.svg`, `favicon.png` e `icons/`, que fazem a demonstração ser instalável: [Instalar como app](#instalar-como-app-pwa)). Em pull requests, o mesmo workflow guarda a demonstração construída como artefato (`demonstracao`, a pasta publicada) e também o arquivo único (`demonstracao-arquivo-unico`), que abre com dois cliques no navegador, para quem revisa abrir antes do merge. As rotas ficam depois do `#` (ex.: `demo.html#/admin`). As contas de demonstração são as mesmas. O que a pessoa faz fica só naquele aparelho (localStorage), recomeça a cada dia e pode ser apagado pelo botão **Recomeçar** do aviso. A jornada de 22 passos roda também na demonstração (`BASE_URL=http://localhost:4173/demo.html npm run e2e:ui`, com `npm run preview:demo:pages -w @pulso/frontend`), e o CI a executa na versão do Pages a cada push. O build normal do app (`npm run build`) não inclui nada da demonstração.
 
 ### Instalar como app (PWA)
 

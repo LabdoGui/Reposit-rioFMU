@@ -94,7 +94,7 @@ async function renew(isRetry = false): Promise<string | null> {
 }
 
 /** Cookie indicador de sessão. Em contextos sem cookies (iframe isolado), não há. */
-function hasSessionHint(): boolean {
+export function hasSessionHint(): boolean {
   try {
     return document.cookie
       .split(';')
