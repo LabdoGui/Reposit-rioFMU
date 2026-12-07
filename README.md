@@ -18,6 +18,12 @@
 </p>
 
 <p align="center">
+  <a href="https://labdogui.github.io/Reposit-rioFMU/video/#passo-a-passo"><img src="docs/video/capa-passo-a-passo.jpg" alt="Capa do passo a passo do aplicativo: logotipo do SangueConecta, o selo O passo a passo do aplicativo e os quatro perfis. Clique para assistir" width="720"></a>
+  <br>
+  <sub><b>O passo a passo do aplicativo</b> (3min00s): o roteiro da apresentação no auditório, com as telas reais</sub>
+</p>
+
+<p align="center">
   <a href="https://labdogui.github.io/Reposit-rioFMU/video/#demonstracao"><img src="docs/video/capa-demonstracao.jpg" alt="Capa da demonstração tela a tela: logotipo do SangueConecta e o selo Demonstração do sistema, tela a tela. Clique para assistir" width="720"></a>
   <br>
   <sub><b>Demonstração tela a tela</b> (5min06s): a jornada completa no app, tela por tela, com legendas</sub>
@@ -68,6 +74,15 @@ Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora
 
 O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
 
+### O passo a passo do aplicativo (3 minutos)
+
+Vídeo de 3min00s feito para o auditório, para narrar ao vivo seguindo o roteiro da apresentação, na mesma ordem: o login e o cadastro do doador, a pré-triagem (sinal amarelo ou verde), o agendamento com campanha, os agendamentos e a gamificação (ranking por escolha e horas complementares), a acessibilidade, o enfermeiro (agenda, triagem e observações), o colaborador (recepção), e o administrativo (visão gerencial, agendamentos, doadores, profissionais, unidades com bloqueio de agenda, estoque, campanhas, gamificação, relatórios e Excel). O tempo de cada tela foi calculado para o roteiro inteiro caber nos 3 minutos.
+
+- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/#passo-a-passo)** (com trilha; [versão sem música](https://labdogui.github.io/Reposit-rioFMU/video/?versao=passo-a-passo-sem-musica), para narrar ao vivo)
+- Arquivos para baixar: [com trilha](docs/video/sangueconecta-passo-a-passo.mp4) · [sem música](docs/video/sangueconecta-passo-a-passo-sem-musica.mp4)
+
+Quando começar cada trecho do roteiro está em [docs/video](docs/video/README.md#o-passo-a-passo-do-aplicativo-3-minutos).
+
 ### Demonstração tela a tela
 
 Vídeo de 5min06s, feito para apresentar no auditório, que percorre o app de verdade, tela por tela, numa jornada só: uma doadora nova se cadastra, faz a pré-triagem e agenda; o enfermeiro faz o check-in, a triagem e registra a doação; ela volta ao app e vê o histórico, a declaração em PDF, a verificação pública, os pontos e as conquistas; a administração acompanha tudo no dashboard, no Banco de Sangue e na auditoria. São 26 telas, cada uma com uma legenda (número, área, título e o que está sendo mostrado), e o cursor mostra cada clique. Não há narração em voz.
@@ -94,7 +109,7 @@ No **Checkpoint 1** (19 a 23/10/2026) apresentamos a proposta: o problema, a sol
 | 09/11 | App instalável no celular e no computador (PWA) e documentação alinhada ao código |
 | 12 e 13/11 | Página inicial com a gota 3D que segue o mouse, ícone do app em 3D e publicação automática da demonstração |
 | 19 a 29/11 | [Vídeo de apresentação](#vídeo-de-apresentação) animado, com narração e a equipe no final |
-| 07/12 | [Demonstração tela a tela](#demonstração-tela-a-tela) em vídeo, para apresentar no auditório |
+| 07/12 | [Demonstração tela a tela](#demonstração-tela-a-tela) e [passo a passo de 3 minutos](#o-passo-a-passo-do-aplicativo-3-minutos) em vídeo, para apresentar no auditório |
 
 **O que mudou em relação à proposta:**
 

@@ -110,3 +110,33 @@ As telas são capturas da demonstração publicada, com os dados fictícios do s
 | 4:43 | 25 | Auditoria |
 | 4:50 | 26 | No celular, como aplicativo (PWA) |
 | 4:56 | — | Encerramento: link da demonstração, QR code, contas, equipe e orientador |
+
+## O passo a passo do aplicativo (3 minutos)
+
+**Arquivos** (3min00s · 1920×1080 · 30 fps):
+
+- [`sangueconecta-passo-a-passo.mp4`](sangueconecta-passo-a-passo.mp4): com a trilha original (sintetizada) e o som dos cliques;
+- [`sangueconecta-passo-a-passo-sem-musica.mp4`](sangueconecta-passo-a-passo-sem-musica.mp4): só com os cliques.
+
+**Para assistir sem baixar:** <https://labdogui.github.io/Reposit-rioFMU/video/#passo-a-passo> (`?versao=passo-a-passo-sem-musica` abre a versão sem música). A capa do README é [`capa-passo-a-passo.jpg`](capa-passo-a-passo.jpg) e o quadro antes do play é [`poster-passo-a-passo.jpg`](poster-passo-a-passo.jpg).
+
+Feito para o auditório, com narração ao vivo: segue o roteiro da apresentação na mesma ordem e usa as mesmas capturas da demonstração publicada (dados fictícios). Cada trecho do roteiro ganhou um tempo proporcional às suas palavras, para o texto inteiro (462 palavras) caber em 2min55s de fala, cerca de 2,6 palavras por segundo. Os 4,5 s finais (agradecimento, QR code e equipe) ficam sem fala.
+
+| Tempo | Trecho do roteiro |
+|---|---|
+| 0:00 | "Como meu colega comentou…" |
+| 0:13 | "Primeiramente, temos o login do doador…" |
+| 0:21 | "Após isso, temos uma pré-triagem…" (sinal amarelo e depois verde) |
+| 0:47 | "No agendamento…" (local, data, hora e campanha) |
+| 0:55 | "No app ele consegue ver os agendamentos…" (próximo agendamento, ranking, horas complementares) |
+| 1:19 | "Um adendo importante… acessibilidade" |
+| 1:23 | "Passando para a parte do login do Enfermeiro…" |
+| 1:36 | "No login do colaborador…" |
+| 1:43 | "Por último, temos o login do ADMINISTRATIVO…" (visão gerencial) |
+| 1:52 | "Também temos a aba dos agendamentos…" (agendamentos, doadores, profissionais, unidades e bloqueio de agenda) |
+| 2:09 | "Além disso, temos a área do estoque…" |
+| 2:18 | "Temos a aba de campanhas…" |
+| 2:25 | "Como penúltima aba… gamificação…" (aprovar horas, conquistas, regras de pontos) |
+| 2:41 | "Por último, temos a parte do relatório…" |
+| 2:50 | "Um último adendo… Excel" (a planilha baixada, aberta com os gráficos) |
+| 2:55 | Encerramento: agradecimento, QR code da demonstração, contas e equipe |

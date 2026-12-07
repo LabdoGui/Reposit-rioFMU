@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vídeos · SangueConecta</title>
-<meta name="description" content="Vídeos do SangueConecta: a apresentação (2min37s: o problema, a solução, a privacidade, a arquitetura e o ODS 3) e a demonstração tela a tela (5min06s: a jornada completa no app).">
+<meta name="description" content="Vídeos do SangueConecta: a apresentação (2min37s: o problema, a solução, a privacidade, a arquitetura e o ODS 3), o passo a passo do aplicativo (3min00s) e a demonstração tela a tela (5min06s: a jornada completa no app).">
 <meta property="og:title" content="Vídeos · SangueConecta">
 <meta property="og:description" content="Conectando doadores a vidas que precisam de ajuda.">
 <meta property="og:type" content="video.other">
@@ -18,9 +18,11 @@
   a capa do README aponta para cá. A publicação é feita pelo workflow
   .github/workflows/demo-pages.yml, que copia esta página (como index.html), os
   vídeos, a capa (imagem das prévias de link) e os posters (poster.jpg, quadro de
-  2min30s da apresentação; poster-demonstracao.jpg, abertura da demonstração) para
-  a pasta video/ do ramo gh-pages.
-  ?versao=sem-narracao abre direto a apresentação sem narração; #demonstracao vai
+  2min30s da apresentação; poster-passo-a-passo.jpg e poster-demonstracao.jpg, as
+  aberturas dos outros dois vídeos) para a pasta video/ do ramo gh-pages.
+  ?versao=sem-narracao abre direto a apresentação sem narração; #passo-a-passo vai
+  direto ao passo a passo de 3 minutos (?versao=passo-a-passo-sem-musica abre a
+  versão dele sem música); #demonstracao vai
   direto à demonstração tela a tela, e ?versao=demonstracao-sem-musica abre a versão
   dela sem música.
 -->
@@ -114,6 +116,25 @@
       <a class="baixar" href="sangueconecta-apresentacao-narrado.mp4" download>Baixar este vídeo (MP4)</a>
     </section>
 
+    <section class="bloco" id="passo-a-passo" aria-labelledby="titulo-passo-a-passo">
+      <h2 id="titulo-passo-a-passo">O passo a passo do aplicativo</h2>
+      <p class="apoio">3min00s, feito para apresentar no auditório com narração ao vivo: o roteiro da apresentação, na mesma ordem, com as telas reais do app (dados fictícios). Doador, enfermeiro, colaborador e administrativo, cada um com o seu login; o tempo de cada tela acompanha a fala.</p>
+
+      <div class="versoes" role="group" aria-label="Versão do passo a passo do aplicativo">
+        <button type="button" aria-pressed="true" data-versao="passo-a-passo" data-src="sangueconecta-passo-a-passo.mp4">Com trilha</button>
+        <button type="button" aria-pressed="false" data-versao="passo-a-passo-sem-musica" data-src="sangueconecta-passo-a-passo-sem-musica.mp4">Sem música (para narrar ao vivo)</button>
+      </div>
+
+      <div class="quadro">
+        <video controls playsinline preload="metadata" poster="poster-passo-a-passo.jpg" width="1920" height="1080"
+               src="sangueconecta-passo-a-passo.mp4">
+          Seu navegador não conseguiu tocar o vídeo.
+          <a href="sangueconecta-passo-a-passo.mp4" download>Baixe o arquivo MP4</a>.
+        </video>
+      </div>
+      <a class="baixar" href="sangueconecta-passo-a-passo.mp4" download>Baixar este vídeo (MP4)</a>
+    </section>
+
     <section class="bloco" id="demonstracao" aria-labelledby="titulo-demonstracao">
       <h2 id="titulo-demonstracao">Demonstração tela a tela</h2>
       <p class="apoio">5min06s, gravada na demonstração publicada (dados fictícios): uma doadora se cadastra, faz a pré-triagem e agenda; o enfermeiro faz o check-in, a triagem e registra a doação; ela vê os pontos, as conquistas e a declaração; a administração acompanha tudo. Cada uma das 26 telas tem uma legenda; não há narração em voz.</p>
@@ -184,7 +205,7 @@
       var inicial = bloco.botoes.filter(function (b) { return b.dataset.versao === pedida; })[0];
       if (inicial) {
         escolher(bloco, inicial, false);
-        if (bloco.el.id === 'demonstracao' && !window.location.hash) bloco.el.scrollIntoView();
+        if (bloco.el.id !== 'apresentacao' && !window.location.hash) bloco.el.scrollIntoView();
       }
     });
   })();
