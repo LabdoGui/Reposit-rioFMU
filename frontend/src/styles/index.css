@@ -170,6 +170,52 @@
   }
 }
 
+/*
+ * Preferências da barra de acessibilidade (atributos no <html>, ver lib/accessibility.ts).
+ * Alto contraste: troca os tokens por preto sobre branco; as cores de marca já são escuras.
+ */
+html[data-contrast='high'] {
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f0f0;
+  --color-ink: #000000;
+  --color-ink-muted: #000000;
+  --color-line: #000000;
+  --color-line-strong: #000000;
+  --focus-ring: #000000;
+  /* Fundos de status brancos: o texto "-strong" fica com contraste alto (>= 6:1). */
+  --color-ok-soft: #ffffff;
+  --color-warn-soft: #ffffff;
+  --color-critical-soft: #ffffff;
+}
+
+/* Barras translúcidas (menu inferior etc.) viram opacas: nada aparece por trás do texto. */
+html[data-contrast='high'] [class*='bg-surface/'],
+html[data-contrast='high'] [class*='bg-canvas/'] {
+  background-color: #ffffff;
+  backdrop-filter: none;
+}
+
+html[data-contrast='high'] a {
+  text-decoration: underline;
+}
+
+html[data-contrast='high'] :focus-visible {
+  outline-width: 4px;
+}
+
+/* Menos movimento por escolha da pessoa (mesmo efeito do prefers-reduced-motion). */
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
 /* Aplicar em superfícies escuras (ex.: barra lateral petróleo) para manter o foco visível. */
 @utility on-dark {
   --focus-ring: var(--color-white);

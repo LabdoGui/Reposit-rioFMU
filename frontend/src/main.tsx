@@ -5,8 +5,12 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/plus-jakarta-sans';
 import { App } from './app/App';
+import { applyPrefs, loadPrefs } from './lib/accessibility';
 import { setupPwa } from './lib/pwa';
 import './styles/index.css';
+
+// Texto maior e alto contraste valem já na primeira pintura (sem "flash" do tema padrão).
+applyPrefs(loadPrefs());
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Elemento #root não encontrado no index.html.');
