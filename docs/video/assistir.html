@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vídeo de apresentação · SangueConecta</title>
-<meta name="description" content="Vídeo de apresentação do SangueConecta (2min37s): o problema, a solução, as telas reais do app, a privacidade, a arquitetura e o ODS 3.">
-<meta property="og:title" content="Vídeo de apresentação · SangueConecta">
+<title>Vídeos · SangueConecta</title>
+<meta name="description" content="Vídeos do SangueConecta: a apresentação (2min37s: o problema, a solução, a privacidade, a arquitetura e o ODS 3), o passo a passo do aplicativo (3min00s) e a demonstração tela a tela (5min06s: a jornada completa no app).">
+<meta property="og:title" content="Vídeos · SangueConecta">
 <meta property="og:description" content="Conectando doadores a vidas que precisam de ajuda.">
 <meta property="og:type" content="video.other">
 <meta property="og:image" content="https://labdogui.github.io/Reposit-rioFMU/video/capa.jpg">
@@ -17,9 +17,14 @@
   O GitHub não toca vídeos guardados no repositório (só oferece o download), então
   a capa do README aponta para cá. A publicação é feita pelo workflow
   .github/workflows/demo-pages.yml, que copia esta página (como index.html), os
-  dois vídeos, a capa (imagem das prévias de link) e o poster.jpg (quadro de 2min30s
-  do vídeo, sem o botão desenhado da capa) para a pasta video/ do ramo gh-pages.
-  ?versao=sem-narracao abre direto a versão sem narração.
+  vídeos, a capa (imagem das prévias de link) e os posters (poster.jpg, quadro de
+  2min30s da apresentação; poster-passo-a-passo.jpg e poster-demonstracao.jpg, as
+  aberturas dos outros dois vídeos) para a pasta video/ do ramo gh-pages.
+  ?versao=sem-narracao abre direto a apresentação sem narração; #passo-a-passo vai
+  direto ao passo a passo de 3 minutos (?versao=passo-a-passo-sem-musica abre a
+  versão dele sem música); #demonstracao vai
+  direto à demonstração tela a tela, e ?versao=demonstracao-sem-musica abre a versão
+  dela sem música.
 -->
 <style>
   :root {
@@ -45,7 +50,9 @@
   .nome { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
   .nome .sangue { color: var(--vermelho-marca); }
   .nome .conecta { color: var(--azul-marca); }
-  h1 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.2; margin: 0 0 4px; }
+  h1, h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.2; margin: 0 0 4px; }
+  .bloco + .bloco { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--borda); }
+  .baixar { display: inline-block; margin-top: 12px; }
   .apoio { color: var(--ardosia); margin: 0 0 20px; }
   .versoes {
     display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
@@ -65,8 +72,9 @@
   }
   video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--grafite); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
-  .links a { color: var(--petroleo); font-weight: 600; text-underline-offset: 3px; }
-  .links a:hover { color: var(--carmim); }
+  .links { margin-top: 40px; }
+  .links a, .baixar { color: var(--petroleo); font-weight: 600; text-underline-offset: 3px; }
+  .links a:hover, .baixar:hover { color: var(--carmim); }
   :focus-visible { outline: 3px solid var(--petroleo); outline-offset: 2px; }
   footer { color: var(--ardosia); font-size: 0.875rem; margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--borda); }
   @media (prefers-reduced-motion: reduce) { .versoes button { transition: none; } }
@@ -89,26 +97,66 @@
   </header>
 
   <main>
-    <h1>Vídeo de apresentação</h1>
-    <p class="apoio">2min37s, com as telas reais do app (dados fictícios): o problema, a solução, a privacidade, a arquitetura e o ODS 3.</p>
+    <section class="bloco" id="apresentacao" aria-labelledby="titulo-apresentacao">
+      <h1 id="titulo-apresentacao">Vídeo de apresentação</h1>
+      <p class="apoio">2min37s, com as telas reais do app (dados fictícios): o problema, a solução, a privacidade, a arquitetura e o ODS 3.</p>
 
-    <div class="versoes" role="group" aria-label="Versão do vídeo">
-      <button type="button" aria-pressed="true" data-versao="com-narracao" data-src="sangueconecta-apresentacao-narrado.mp4">Com narração</button>
-      <button type="button" aria-pressed="false" data-versao="sem-narracao" data-src="sangueconecta-apresentacao.mp4">Sem narração (para narrar ao vivo)</button>
-    </div>
+      <div class="versoes" role="group" aria-label="Versão do vídeo de apresentação">
+        <button type="button" aria-pressed="true" data-versao="com-narracao" data-src="sangueconecta-apresentacao-narrado.mp4">Com narração</button>
+        <button type="button" aria-pressed="false" data-versao="sem-narracao" data-src="sangueconecta-apresentacao.mp4">Sem narração (para narrar ao vivo)</button>
+      </div>
 
-    <div class="quadro">
-      <video id="video" controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080"
-             src="sangueconecta-apresentacao-narrado.mp4">
-        Seu navegador não conseguiu tocar o vídeo.
-        <a href="sangueconecta-apresentacao-narrado.mp4" download>Baixe o arquivo MP4</a>.
-      </video>
-    </div>
+      <div class="quadro">
+        <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080"
+               src="sangueconecta-apresentacao-narrado.mp4">
+          Seu navegador não conseguiu tocar o vídeo.
+          <a href="sangueconecta-apresentacao-narrado.mp4" download>Baixe o arquivo MP4</a>.
+        </video>
+      </div>
+      <a class="baixar" href="sangueconecta-apresentacao-narrado.mp4" download>Baixar este vídeo (MP4)</a>
+    </section>
+
+    <section class="bloco" id="passo-a-passo" aria-labelledby="titulo-passo-a-passo">
+      <h2 id="titulo-passo-a-passo">O passo a passo do aplicativo</h2>
+      <p class="apoio">3min00s, feito para apresentar no auditório com narração ao vivo: o roteiro da apresentação, na mesma ordem, com as telas reais do app (dados fictícios). Doador, enfermeiro, colaborador e administrativo, cada um com o seu login; o tempo de cada tela acompanha a fala.</p>
+
+      <div class="versoes" role="group" aria-label="Versão do passo a passo do aplicativo">
+        <button type="button" aria-pressed="true" data-versao="passo-a-passo" data-src="sangueconecta-passo-a-passo.mp4">Com trilha</button>
+        <button type="button" aria-pressed="false" data-versao="passo-a-passo-sem-musica" data-src="sangueconecta-passo-a-passo-sem-musica.mp4">Sem música (para narrar ao vivo)</button>
+      </div>
+
+      <div class="quadro">
+        <video controls playsinline preload="metadata" poster="poster-passo-a-passo.jpg" width="1920" height="1080"
+               src="sangueconecta-passo-a-passo.mp4">
+          Seu navegador não conseguiu tocar o vídeo.
+          <a href="sangueconecta-passo-a-passo.mp4" download>Baixe o arquivo MP4</a>.
+        </video>
+      </div>
+      <a class="baixar" href="sangueconecta-passo-a-passo.mp4" download>Baixar este vídeo (MP4)</a>
+    </section>
+
+    <section class="bloco" id="demonstracao" aria-labelledby="titulo-demonstracao">
+      <h2 id="titulo-demonstracao">Demonstração tela a tela</h2>
+      <p class="apoio">5min06s, gravada na demonstração publicada (dados fictícios): uma doadora se cadastra, faz a pré-triagem e agenda; o enfermeiro faz o check-in, a triagem e registra a doação; ela vê os pontos, as conquistas e a declaração; a administração acompanha tudo. Cada uma das 26 telas tem uma legenda; não há narração em voz.</p>
+
+      <div class="versoes" role="group" aria-label="Versão da demonstração tela a tela">
+        <button type="button" aria-pressed="true" data-versao="demonstracao" data-src="sangueconecta-demonstracao.mp4">Com trilha</button>
+        <button type="button" aria-pressed="false" data-versao="demonstracao-sem-musica" data-src="sangueconecta-demonstracao-sem-musica.mp4">Sem música (para narrar ao vivo)</button>
+      </div>
+
+      <div class="quadro">
+        <video controls playsinline preload="metadata" poster="poster-demonstracao.jpg" width="1920" height="1080"
+               src="sangueconecta-demonstracao.mp4">
+          Seu navegador não conseguiu tocar o vídeo.
+          <a href="sangueconecta-demonstracao.mp4" download>Baixe o arquivo MP4</a>.
+        </video>
+      </div>
+      <a class="baixar" href="sangueconecta-demonstracao.mp4" download>Baixar este vídeo (MP4)</a>
+    </section>
 
     <nav class="links" aria-label="Links do projeto">
       <a href="https://labdogui.github.io/Reposit-rioFMU/sangueconecta/">Experimentar a demonstração</a>
       <a href="https://github.com/LabdoGui/Reposit-rioFMU">Ver o repositório no GitHub</a>
-      <a id="baixar" href="sangueconecta-apresentacao-narrado.mp4" download>Baixar este vídeo (MP4)</a>
     </nav>
   </main>
 
@@ -117,31 +165,49 @@
 
 <script>
   (function () {
-    var video = document.getElementById('video');
-    var baixar = document.getElementById('baixar');
-    var botoes = Array.prototype.slice.call(document.querySelectorAll('.versoes button'));
+    // Cada bloco (apresentação e demonstração) tem os seus botões de versão, o seu vídeo e o seu link de download.
+    var blocos = Array.prototype.slice.call(document.querySelectorAll('.bloco')).map(function (el) {
+      return {
+        el: el,
+        video: el.querySelector('video'),
+        baixar: el.querySelector('a.baixar'),
+        botoes: Array.prototype.slice.call(el.querySelectorAll('.versoes button'))
+      };
+    });
 
-    function escolher(botao, atualizarEndereco) {
+    function escolher(bloco, botao, atualizarEndereco) {
+      var video = bloco.video;
       if (botao.getAttribute('aria-pressed') === 'true' && video.getAttribute('src') === botao.dataset.src) return;
       var tocando = !video.paused;
-      botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
+      bloco.botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
       video.setAttribute('src', botao.dataset.src);
-      baixar.setAttribute('href', botao.dataset.src);
+      bloco.baixar.setAttribute('href', botao.dataset.src);
       video.load();
       if (tocando) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
       if (atualizarEndereco && window.history && history.replaceState) {
         var url = new URL(window.location.href);
-        if (botao.dataset.versao === 'sem-narracao') url.searchParams.set('versao', 'sem-narracao');
-        else url.searchParams.delete('versao');
+        if (botao === bloco.botoes[0]) url.searchParams.delete('versao');
+        else url.searchParams.set('versao', botao.dataset.versao);
         history.replaceState(null, '', url);
       }
     }
 
-    botoes.forEach(function (b) { b.addEventListener('click', function () { escolher(b, true); }); });
+    blocos.forEach(function (bloco) {
+      bloco.botoes.forEach(function (b) { b.addEventListener('click', function () { escolher(bloco, b, true); }); });
+      // Um vídeo de cada vez: dar play num pausa o outro.
+      bloco.video.addEventListener('play', function () {
+        blocos.forEach(function (outro) { if (outro !== bloco && !outro.video.paused) outro.video.pause(); });
+      });
+    });
 
     var pedida = new URLSearchParams(window.location.search).get('versao');
-    var inicial = botoes.filter(function (b) { return b.dataset.versao === pedida; })[0];
-    if (inicial) escolher(inicial, false);
+    blocos.forEach(function (bloco) {
+      var inicial = bloco.botoes.filter(function (b) { return b.dataset.versao === pedida; })[0];
+      if (inicial) {
+        escolher(bloco, inicial, false);
+        if (bloco.el.id !== 'apresentacao' && !window.location.hash) bloco.el.scrollIntoView();
+      }
+    });
   })();
 </script>
 </body>
