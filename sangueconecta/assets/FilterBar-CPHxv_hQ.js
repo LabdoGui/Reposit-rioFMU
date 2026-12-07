@@ -1,1 +1,0 @@
-import{a4 as a}from"./demo-CKGqzhyQ.js";function s({children:r,label:e="Filtros"}){return a.jsx("div",{role:"group","aria-label":e,className:"mb-6 flex flex-wrap items-end gap-4 rounded-card border border-line bg-surface p-4",children:r})}export{s as F};

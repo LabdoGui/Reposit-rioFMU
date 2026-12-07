@@ -1,1 +1,0 @@
-import{a0 as e,a4 as o}from"./demo-CKGqzhyQ.js";function u({children:t,className:r}){const[s,a]=e.useState(!1);return e.useEffect(()=>{const i=window.setTimeout(()=>a(!0),50);return()=>window.clearTimeout(i)},[]),o.jsx("div",{"aria-live":"polite",className:r,children:s?t:null})}export{u as L};

@@ -1,1 +1,0 @@
-import{ai as a}from"./demo-CKGqzhyQ.js";function o(e,s,t){if(!a(e))return!1;let r=!1;for(const[i,f]of Object.entries(e.fieldErrors))t.includes(i)&&(s(i,{type:"server",message:f}),r=!0);return r}export{o as a};

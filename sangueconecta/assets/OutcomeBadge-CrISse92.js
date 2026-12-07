@@ -1,1 +1,0 @@
-import{a4 as e,ay as s}from"./demo-CKGqzhyQ.js";import{a as r}from"./outcome-ByPL8N7J.js";function m({attendance:a}){const{label:t,tone:o,icon:n}=r(a);return e.jsx(s,{tone:o,icon:e.jsx(n,{"aria-hidden":"true",className:"size-3.5",strokeWidth:2.25}),children:t})}export{m as O};
