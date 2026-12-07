@@ -170,9 +170,7 @@ export function AccessibilityBar() {
   const atMax = prefs.fontScale === FONT_SCALES[FONT_SCALES.length - 1];
 
   return (
-    <div
-      className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-3 z-40 lg:right-4 lg:bottom-4 lg:left-auto"
-    >
+    <div className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-3 z-40 lg:right-4 lg:bottom-4 lg:left-auto">
       <button
         ref={triggerRef}
         type="button"
@@ -263,17 +261,17 @@ export function AccessibilityBar() {
               />
               <p className="mt-1 text-xs text-ink-muted">
                 Ao ligar, o tradutor do governo federal (vlibras.gov.br) é carregado. O texto que
-                você selecionar na página é enviado a esse serviço para ser traduzido, então
-                evite selecionar dados pessoais ou de saúde. Se já estava ligado em uma visita
-                anterior, ele volta a ser carregado ao abrir o site.
+                você selecionar na página é enviado a esse serviço para ser traduzido, então evite
+                selecionar dados pessoais ou de saúde. Se já estava ligado em uma visita anterior,
+                ele volta a ser carregado ao abrir o site.
               </p>
               {librasError && (
                 <p
                   role="alert"
                   className="mt-2 rounded-control border border-critical-strong bg-critical-soft p-2 text-xs font-semibold text-critical-strong"
                 >
-                  Não foi possível carregar o tradutor de Libras. Verifique a conexão e tente
-                  de novo.
+                  Não foi possível carregar o tradutor de Libras. Verifique a conexão e tente de
+                  novo.
                 </p>
               )}
             </div>
