@@ -2,8 +2,8 @@ name: Demonstração no GitHub Pages
 
 # Constrói a demonstração (sem servidor) e publica em
 # https://labdogui.github.io/Reposit-rioFMU/sangueconecta/ a cada mudança que
-# entra no main. Publica também a página dos vídeos (apresentação, passo a passo
-# e demonstração tela a tela) em https://labdogui.github.io/Reposit-rioFMU/video/ (o GitHub não toca vídeos
+# entra no main. Publica também a página dos vídeos (apresentação, passo a passo,
+# parte técnica e demonstração tela a tela) em https://labdogui.github.io/Reposit-rioFMU/video/ (o GitHub não toca vídeos
 # guardados no repositório, só oferece o download; a capa do README aponta para lá). A versão publicada é dividida em arquivos (vite.pages.config.ts):
 # a primeira tela baixa só o essencial. Em pull requests, só constrói e guarda o
 # resultado como artefato, junto com a versão em arquivo único (abre com dois
@@ -22,6 +22,7 @@ on:
       - 'docs/video/poster.jpg'
       - 'docs/video/poster-demonstracao.jpg'
       - 'docs/video/poster-passo-a-passo.jpg'
+      - 'docs/video/poster-parte-tecnica.jpg'
       - 'docs/video/*.mp4'
       - '.github/workflows/demo-pages.yml'
   pull_request:
@@ -35,6 +36,7 @@ on:
       - 'docs/video/poster.jpg'
       - 'docs/video/poster-demonstracao.jpg'
       - 'docs/video/poster-passo-a-passo.jpg'
+      - 'docs/video/poster-parte-tecnica.jpg'
       - 'docs/video/*.mp4'
       - '.github/workflows/demo-pages.yml'
   workflow_dispatch:
@@ -102,10 +104,11 @@ jobs:
         run: |
           mkdir site-video
           cp docs/video/assistir.html site-video/index.html
-          cp docs/video/capa.jpg docs/video/poster.jpg docs/video/poster-demonstracao.jpg docs/video/poster-passo-a-passo.jpg site-video/
+          cp docs/video/capa.jpg docs/video/poster.jpg docs/video/poster-demonstracao.jpg docs/video/poster-passo-a-passo.jpg docs/video/poster-parte-tecnica.jpg site-video/
           cp docs/video/sangueconecta-apresentacao-narrado.mp4 docs/video/sangueconecta-apresentacao.mp4 site-video/
           cp docs/video/sangueconecta-demonstracao.mp4 docs/video/sangueconecta-demonstracao-sem-musica.mp4 site-video/
           cp docs/video/sangueconecta-passo-a-passo.mp4 docs/video/sangueconecta-passo-a-passo-sem-musica.mp4 site-video/
+          cp docs/video/sangueconecta-parte-tecnica.mp4 docs/video/sangueconecta-parte-tecnica-sem-musica.mp4 site-video/
           for file in $(grep -o '\(src\|href\|poster\|data-src\)="[^":#?]*\.\(mp4\|jpg\)"' site-video/index.html | cut -d'"' -f2 | sort -u); do
             test -s "site-video/$file" || { echo "Faltando: $file"; exit 1; }
           done

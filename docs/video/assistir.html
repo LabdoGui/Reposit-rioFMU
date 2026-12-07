@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vídeos · SangueConecta</title>
-<meta name="description" content="Vídeos do SangueConecta: a apresentação (2min37s: o problema, a solução, a privacidade, a arquitetura e o ODS 3), o passo a passo do aplicativo (3min00s) e a demonstração tela a tela (5min06s: a jornada completa no app).">
+<meta name="description" content="Vídeos do SangueConecta: a apresentação (2min37s: o problema, a solução, a privacidade, a arquitetura e o ODS 3), o passo a passo do aplicativo (3min00s), a parte técnica do sistema (3min00s) e a demonstração tela a tela (5min06s: a jornada completa no app).">
 <meta property="og:title" content="Vídeos · SangueConecta">
 <meta property="og:description" content="Conectando doadores a vidas que precisam de ajuda.">
 <meta property="og:type" content="video.other">
@@ -18,11 +18,12 @@
   a capa do README aponta para cá. A publicação é feita pelo workflow
   .github/workflows/demo-pages.yml, que copia esta página (como index.html), os
   vídeos, a capa (imagem das prévias de link) e os posters (poster.jpg, quadro de
-  2min30s da apresentação; poster-passo-a-passo.jpg e poster-demonstracao.jpg, as
-  aberturas dos outros dois vídeos) para a pasta video/ do ramo gh-pages.
+  2min30s da apresentação; poster-passo-a-passo.jpg, poster-parte-tecnica.jpg e
+  poster-demonstracao.jpg, as aberturas dos outros vídeos) para a pasta video/ do ramo gh-pages.
   ?versao=sem-narracao abre direto a apresentação sem narração; #passo-a-passo vai
   direto ao passo a passo de 3 minutos (?versao=passo-a-passo-sem-musica abre a
-  versão dele sem música); #demonstracao vai
+  versão dele sem música); #parte-tecnica vai direto à parte técnica
+  (?versao=parte-tecnica-sem-musica abre a versão dela sem música); #demonstracao vai
   direto à demonstração tela a tela, e ?versao=demonstracao-sem-musica abre a versão
   dela sem música.
 -->
@@ -133,6 +134,25 @@
         </video>
       </div>
       <a class="baixar" href="sangueconecta-passo-a-passo.mp4" download>Baixar este vídeo (MP4)</a>
+    </section>
+
+    <section class="bloco" id="parte-tecnica" aria-labelledby="titulo-parte-tecnica">
+      <h2 id="titulo-parte-tecnica">A parte técnica do sistema</h2>
+      <p class="apoio">3min00s, para apresentar no auditório com narração ao vivo: a arquitetura de microsserviços, o banco de dados (um schema por serviço e a vaga que não lota duas vezes), os eventos com o padrão outbox, a segurança e a LGPD, os testes automáticos e a demonstração no navegador. São 11 telas com diagramas e trechos do código do repositório.</p>
+
+      <div class="versoes" role="group" aria-label="Versão da parte técnica do sistema">
+        <button type="button" aria-pressed="true" data-versao="parte-tecnica" data-src="sangueconecta-parte-tecnica.mp4">Com trilha</button>
+        <button type="button" aria-pressed="false" data-versao="parte-tecnica-sem-musica" data-src="sangueconecta-parte-tecnica-sem-musica.mp4">Sem música (para narrar ao vivo)</button>
+      </div>
+
+      <div class="quadro">
+        <video controls playsinline preload="metadata" poster="poster-parte-tecnica.jpg" width="1920" height="1080"
+               src="sangueconecta-parte-tecnica.mp4">
+          Seu navegador não conseguiu tocar o vídeo.
+          <a href="sangueconecta-parte-tecnica.mp4" download>Baixe o arquivo MP4</a>.
+        </video>
+      </div>
+      <a class="baixar" href="sangueconecta-parte-tecnica.mp4" download>Baixar este vídeo (MP4)</a>
     </section>
 
     <section class="bloco" id="demonstracao" aria-labelledby="titulo-demonstracao">
