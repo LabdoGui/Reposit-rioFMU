@@ -17,6 +17,12 @@
   <sub><b>Vídeo de apresentação</b> (2min37s, com narração): clique na imagem para assistir no navegador, sem baixar</sub>
 </p>
 
+<p align="center">
+  <a href="https://labdogui.github.io/Reposit-rioFMU/video/#demonstracao"><img src="docs/video/capa-demonstracao.jpg" alt="Capa da demonstração tela a tela: logotipo do SangueConecta e o selo Demonstração do sistema, tela a tela. Clique para assistir" width="720"></a>
+  <br>
+  <sub><b>Demonstração tela a tela</b> (5min06s): a jornada completa no app, tela por tela, com legendas</sub>
+</p>
+
 O **SangueConecta** é uma plataforma web responsiva (PWA) de apoio à doação de sangue. Ela acompanha a jornada de quem doa (descoberta, cadastro, pré-triagem informativa, agendamento, lembretes, atendimento, pós-doação e incentivo à recorrência) e oferece à equipe de coleta e à gestão ferramentas para organizar a agenda, registrar o atendimento e acompanhar o estoque de sangue.
 
 Projeto **acadêmico**, desenvolvido com **dados fictícios**. Não substitui o sistema de um hemocentro nem decide quem pode doar.
@@ -62,6 +68,15 @@ Vídeo animado de 2min37s, com as telas reais do app, narração e trilha sonora
 
 O roteiro cena a cena e o jeito de gerar o vídeo de novo estão em [docs/video](docs/video/README.md).
 
+### Demonstração tela a tela
+
+Vídeo de 5min06s, feito para apresentar no auditório, que percorre o app de verdade, tela por tela, numa jornada só: uma doadora nova se cadastra, faz a pré-triagem e agenda; o enfermeiro faz o check-in, a triagem e registra a doação; ela volta ao app e vê o histórico, a declaração em PDF, a verificação pública, os pontos e as conquistas; a administração acompanha tudo no dashboard, no Banco de Sangue e na auditoria. São 26 telas, cada uma com uma legenda (número, área, título e o que está sendo mostrado), e o cursor mostra cada clique. Não há narração em voz.
+
+- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/#demonstracao)** (com trilha; na mesma página há a versão sem música, para narrar ao vivo: [abrir direto](https://labdogui.github.io/Reposit-rioFMU/video/?versao=demonstracao-sem-musica))
+- Arquivos para baixar: [com trilha](docs/video/sangueconecta-demonstracao.mp4) · [sem música](docs/video/sangueconecta-demonstracao-sem-musica.mp4)
+
+O tempo de início de cada tela, para quem vai narrar, está em [docs/video](docs/video/README.md#demonstração-tela-a-tela).
+
 ## Evolução do projeto (Checkpoint 2)
 
 No **Checkpoint 1** (19 a 23/10/2026) apresentamos a proposta: o problema, a solução, a arquitetura e o plano. Para o **Checkpoint 2**, o SangueConecta virou um sistema funcionando, com demonstração pública, app instalável e vídeo de apresentação.
@@ -79,6 +94,7 @@ No **Checkpoint 1** (19 a 23/10/2026) apresentamos a proposta: o problema, a sol
 | 09/11 | App instalável no celular e no computador (PWA) e documentação alinhada ao código |
 | 12 e 13/11 | Página inicial com a gota 3D que segue o mouse, ícone do app em 3D e publicação automática da demonstração |
 | 19 a 29/11 | [Vídeo de apresentação](#vídeo-de-apresentação) animado, com narração e a equipe no final |
+| 07/12 | [Demonstração tela a tela](#demonstração-tela-a-tela) em vídeo, para apresentar no auditório |
 
 **O que mudou em relação à proposta:**
 
