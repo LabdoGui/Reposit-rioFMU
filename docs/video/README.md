@@ -9,7 +9,7 @@
 
 Vídeo animado que apresenta o projeto: o problema, a solução, os três perfis (doador, equipe e administração), as telas reais do app, o reconhecimento dos doadores, a privacidade (LGPD), o app instalável (PWA), a arquitetura e o ODS 3.
 
-No final, a equipe aparece como seis bonequinhos com o nome de cada um e a altura proporcional. Eles entram andando, a gota 3D da logo cai no meio deles, todos comemoram e agradecem pela colaboração, com o link do [repositório no GitHub](https://github.com/LabdoGui/Reposit-rioFMU) e um QR code. O vídeo fecha com uma "foto da equipe" em polaroide.
+No final, a equipe aparece como quatro bonequinhos com o nome de cada um e a altura proporcional. Eles entram andando, a gota 3D da logo cai no meio deles, todos comemoram e agradecem pela colaboração, com o link do [repositório no GitHub](https://github.com/LabdoGui/Reposit-rioFMU) e um QR code. O vídeo fecha com uma "foto da equipe" em polaroide.
 
 As telas que aparecem no vídeo são capturas da própria demonstração do SangueConecta, com os dados fictícios do seed. A trilha é original, sintetizada pelo script `tools/trilha.py` (sem músicas de terceiros).
 
