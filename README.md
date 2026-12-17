@@ -41,10 +41,8 @@ Trabalho de Conclusão de Semestre do curso de **Sistemas de Informação** do *
 |---|
 | Eduarda Rodrigues Mardegan |
 | Guilherme dos Santos Gonçalves |
-| Joao Pedro Pereira Brandao |
 | Lucas Pereira Dorado da Silva |
 | Murilo Santos Da Silva |
-| Paulo Henrique Noronha Oliveira |
 
 **Orientador:** Prof. Gerson Lourenco Gazola
 

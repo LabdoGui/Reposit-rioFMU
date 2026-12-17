@@ -1274,16 +1274,14 @@ function S15(o, d) {
     { name: 'Eduarda Mardegan', h: 1.64, skin: '#F4D3BA', hair: '#5B3A26', style: 'long', shirt: '#A3123A', pants: '#33405A', fem: true, say: 'Obrigada!' },
     { name: 'Murilo Santos', h: 1.79, skin: '#EFC5A6', hair: '#2E221C', style: 'side', shirt: '#215F8F', pants: '#2A323F', say: 'Valeu!' },
     { name: 'Guilherme', h: 1.90, skin: '#7A4A2D', hair: '#1B1412', style: 'afro', shirt: '#0E4D64', pants: '#2D3646', dark: true, say: 'Muito obrigado!' },
-    { name: 'Paulo Noronha', h: 1.87, skin: '#F2CCB0', hair: '#7A5232', style: 'fringe', shirt: '#A3123A', pants: '#33405A', say: 'Obrigado!' },
-    { name: 'João Pedro', h: 1.83, skin: '#ECC0A0', hair: '#3E2A1E', style: 'wavy', shirt: '#215F8F', pants: '#2A323F', say: 'Valeu demais!' },
     { name: 'Lucas Dorado', h: 1.79, skin: '#F5D7C1', hair: '#201A17', style: 'quiff', shirt: '#0E4D64', pants: '#2D3646', say: 'Obrigado!' },
   ];
-  const ENTRY = [4, 2, 0, 1, 3, 5];   // ordem de entrada: os do meio primeiro (Guilherme, Paulo, Murilo, João, Eduarda, Lucas)
-  const GAP = [285, 495, 705, 1215, 1425, 1635];
+  const ENTRY = [2, 0, 1, 3];   // ordem de entrada: os do meio primeiro (Murilo, Guilherme, Eduarda, Lucas)
+  const GAP = [495, 705, 1215, 1425];
   CREW.forEach((c, i) => {
     c.i = i; c.s = c.h / 1.90; c.H = 400 * c.s;
-    c.side = i < 3 ? 'L' : 'R';
-    c.row = 960 + (i - 2.5) * 235; c.gap = GAP[i];
+    c.side = i < CREW.length / 2 ? 'L' : 'R';
+    c.row = 960 + (i - (CREW.length - 1) / 2) * 235; c.gap = GAP[i];
     c.from = c.side === 'L' ? -120 : 2040;
     c.e0 = o + 0.8 + ENTRY[i] * 0.45;
     c.e1 = c.e0 + Math.abs(c.row - c.from) / 520;
