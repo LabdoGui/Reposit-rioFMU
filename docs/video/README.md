@@ -140,3 +140,30 @@ Feito para o auditório, com narração ao vivo: segue o roteiro da apresentaç�
 | 2:41 | "Por último, temos a parte do relatório…" |
 | 2:50 | "Um último adendo… Excel" (a planilha baixada, aberta com os gráficos) |
 | 2:55 | Encerramento: agradecimento, QR code da demonstração, contas e equipe |
+
+## A parte técnica do sistema (3 minutos)
+
+**Arquivos** (3min00s · 1920×1080 · 30 fps):
+
+- [`sangueconecta-parte-tecnica.mp4`](sangueconecta-parte-tecnica.mp4): com a trilha original (sintetizada);
+- [`sangueconecta-parte-tecnica-sem-musica.mp4`](sangueconecta-parte-tecnica-sem-musica.mp4): sem som, para narrar ao vivo.
+
+**Para assistir sem baixar:** <https://labdogui.github.io/Reposit-rioFMU/video/#parte-tecnica> (`?versao=parte-tecnica-sem-musica` abre a versão sem música). A capa do README é [`capa-parte-tecnica.jpg`](capa-parte-tecnica.jpg) e o quadro antes do play é [`poster-parte-tecnica.jpg`](poster-parte-tecnica.jpg).
+
+No mesmo estilo do passo a passo (cartão de abertura, um cartão colorido por parte, faixa com número e título em cada tela e encerramento com a equipe e o QR code). No lugar das telas do app entram diagramas montados em etapas e trechos do código deste repositório: `database/init/01-init.sh`, `slot-ledger.ts`, `donations.service.ts`, `processed_events` e `libs/contracts/src/roles.ts`. Uma bolinha percorre as setas para mostrar o caminho de um pedido (navegador → nginx → gateway → serviço → schema) e de um evento (outbox → publicador → RabbitMQ → engagement e notification). Não há narração em voz: o roteiro abaixo tem cerca de 400 palavras, uns 135 por minuto.
+
+| Tempo | Tela | Fala sugerida |
+|---|---|---|
+| 0:00 | Abertura e Parte 1 | Agora, a parte técnica: como o SangueConecta foi construído por dentro. |
+| 0:07 | 01 Visão geral da arquitetura | O sistema é dividido em microsserviços. Tudo entra pelo gateway, a única porta da API, que confere o token. Atrás dele, seis serviços em NestJS, cada um com seu schema no PostgreSQL, e o RabbitMQ levando os eventos entre eles. |
+| 0:24 | 02 Tecnologias | Usamos TypeScript do front ao back: React e Vite nas telas, Node e NestJS nos serviços, Prisma no banco, Docker para subir tudo, e Jest e Playwright nos testes. |
+| 0:37 | Parte 2 e 03 Um schema por serviço | No banco de dados, usamos uma instância do PostgreSQL com seis schemas. Cada serviço tem o próprio usuário e só tem permissão no seu schema. Não existe JOIN entre serviços: a ligação é só pelo id. |
+| 0:54 | 04 Nenhuma vaga a mais | Um exemplo de regra garantida pelo banco: a vaga. A reserva é um UPDATE que só soma se ainda houver lugar. Se dois doadores pedem a última vaga juntos, o PostgreSQL trava a linha: um agenda, o outro recebe erro 409. |
+| 1:11 | Parte 3 e 05 Padrão outbox | Entre os serviços, a comunicação é por eventos. Quando a doação é registrada, o evento é gravado na tabela outbox, na mesma transação. Um publicador envia para o RabbitMQ a cada dois segundos, e os serviços de pontos e de notificação recebem. |
+| 1:29 | 06 Quando algo dá errado | E se algo der errado? Se o RabbitMQ cair, os eventos esperam na outbox. Evento repetido é ignorado. Se o processamento falhar, há quatro novas tentativas e depois a fila de erros, a DLQ. |
+| 1:43 | Parte 4 e 07 Login e tokens | Na segurança, a senha é guardada só como hash Argon2id. O login gera um token JWT de quinze minutos, e a sessão é renovada por um cookie protegido. Cada serviço confere o token com a chave pública, sem consultar o banco. |
+| 2:01 | 08 Dados de saúde | Dados de saúde ficam só no serviço clinical, cifrados com AES-256. O colaborador e o administrativo não veem nenhum, e o enfermeiro só vê a pré-triagem com consentimento. |
+| 2:14 | 09 LGPD na prática | Pela LGPD, o doador baixa e corrige os próprios dados, escolhe os consentimentos e pode excluir a conta, o que avisa todos os serviços. Respostas vencidas são apagadas todo dia. |
+| 2:27 | Parte 5 e 10 Testes e CI | Para garantir a qualidade, cada mudança passa pelo GitHub Actions: formatação, build, 58 arquivos de teste, o sistema inteiro em Docker e uma jornada de 22 passos pela API e pelo navegador. |
+| 2:43 | 11 Demonstração no navegador | A demonstração roda no próprio navegador, com a API simulada e dados fictícios, e pode ser instalada como aplicativo, funcionando até sem internet. |
+| 2:54 | Encerramento | Obrigado! O código está no GitHub, e a demonstração abre pelo QR code. |

@@ -24,6 +24,12 @@
 </p>
 
 <p align="center">
+  <a href="https://labdogui.github.io/Reposit-rioFMU/video/#parte-tecnica"><img src="docs/video/capa-parte-tecnica.jpg" alt="Capa da parte técnica do sistema: logotipo do SangueConecta, o selo A parte técnica do sistema e as cinco partes do vídeo. Clique para assistir" width="720"></a>
+  <br>
+  <sub><b>A parte técnica do sistema</b> (3min00s): arquitetura, banco de dados, eventos, segurança e testes, com o código real</sub>
+</p>
+
+<p align="center">
   <a href="https://labdogui.github.io/Reposit-rioFMU/video/#demonstracao"><img src="docs/video/capa-demonstracao.jpg" alt="Capa da demonstração tela a tela: logotipo do SangueConecta e o selo Demonstração do sistema, tela a tela. Clique para assistir" width="720"></a>
   <br>
   <sub><b>Demonstração tela a tela</b> (5min06s): a jornada completa no app, tela por tela, com legendas</sub>
@@ -83,6 +89,15 @@ Vídeo de 3min00s feito para o auditório, para narrar ao vivo seguindo o roteir
 
 Quando começar cada trecho do roteiro está em [docs/video](docs/video/README.md#o-passo-a-passo-do-aplicativo-3-minutos).
 
+### A parte técnica do sistema (3 minutos)
+
+Vídeo de 3min00s, no mesmo estilo do passo a passo, para explicar como o sistema foi construído, com narração ao vivo. São 11 telas em 5 partes: a arquitetura (gateway, 6 microsserviços, PostgreSQL e RabbitMQ) e as tecnologias; o banco de dados (um schema por serviço e o `UPDATE` condicional que impede reservar a mesma última vaga duas vezes); os eventos (padrão outbox, idempotência, novas tentativas e DLQ); a segurança e a LGPD (Argon2id, JWT RS256 com JWKS, dados de saúde cifrados com AES-256-GCM, quem vê o quê e os direitos do doador); e a qualidade (o CI, com a jornada de 22 passos, e a demonstração no navegador como PWA). Os diagramas são montados em etapas, uma bolinha mostra o caminho de um pedido e de um evento, e os trechos de código são do repositório.
+
+- **[Assistir no navegador](https://labdogui.github.io/Reposit-rioFMU/video/#parte-tecnica)** (com trilha; [versão sem música](https://labdogui.github.io/Reposit-rioFMU/video/?versao=parte-tecnica-sem-musica), para narrar ao vivo)
+- Arquivos para baixar: [com trilha](docs/video/sangueconecta-parte-tecnica.mp4) · [sem música](docs/video/sangueconecta-parte-tecnica-sem-musica.mp4)
+
+O roteiro de fala, com o tempo de cada tela, está em [docs/video](docs/video/README.md#a-parte-técnica-do-sistema-3-minutos).
+
 ### Demonstração tela a tela
 
 Vídeo de 5min06s, feito para apresentar no auditório, que percorre o app de verdade, tela por tela, numa jornada só: uma doadora nova se cadastra, faz a pré-triagem e agenda; o enfermeiro faz o check-in, a triagem e registra a doação; ela volta ao app e vê o histórico, a declaração em PDF, a verificação pública, os pontos e as conquistas; a administração acompanha tudo no dashboard, no Banco de Sangue e na auditoria. São 26 telas, cada uma com uma legenda (número, área, título e o que está sendo mostrado), e o cursor mostra cada clique. Não há narração em voz.
@@ -109,7 +124,7 @@ No **Checkpoint 1** (19 a 23/10/2026) apresentamos a proposta: o problema, a sol
 | 09/11 | App instalável no celular e no computador (PWA) e documentação alinhada ao código |
 | 12 e 13/11 | Página inicial com a gota 3D que segue o mouse, ícone do app em 3D e publicação automática da demonstração |
 | 19 a 29/11 | [Vídeo de apresentação](#vídeo-de-apresentação) animado, com narração e a equipe no final |
-| 07/12 | [Demonstração tela a tela](#demonstração-tela-a-tela) e [passo a passo de 3 minutos](#o-passo-a-passo-do-aplicativo-3-minutos) em vídeo, para apresentar no auditório |
+| 07/12 | [Demonstração tela a tela](#demonstração-tela-a-tela), [passo a passo de 3 minutos](#o-passo-a-passo-do-aplicativo-3-minutos) e [parte técnica](#a-parte-técnica-do-sistema-3-minutos) em vídeo, para apresentar no auditório |
 
 **O que mudou em relação à proposta:**
 
